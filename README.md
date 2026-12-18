@@ -34,9 +34,13 @@ starts as a landing page grows into a little universe:
   editorial photography layout: EXIF-captioned photo cards, a career
   told as a git-log, a Montaigne quote), and a man page for the
   keyboard (`man keyboard(1)`)
-- **Three themes** — `dark → crt → light`, cycled with `T`. The CRT theme is
-  the star: phosphor green, scanlines, a rolling refresh sweep, a `P`-key
-  power-off with reboot flash, and a Konami-code (`↑↑↓↓←→←→ba`) degauss
+- **Four themes** — `dark → crt → light → stpauli`, cycled with `T`. The CRT
+  theme is the star: phosphor green, scanlines, a rolling refresh sweep, a
+  `P`-key power-off with reboot flash, and a Konami-code (`↑↑↓↓←→←→ba`)
+  degauss. The `stpauli` theme is the Kiez edition: brown-white tokens
+  (club brown approximated), cream ink, ⚽ glyph, brown-tinted photos, a
+  `guest@millerntor` shell prompt, and an ASCII skull standing in for the
+  (trademarked) club crest in `neofetch`
 - **An interactive shell** — because everything on the site is a command:
   `ls`, `cd photos`, `open photo-02` (which opens the photo lightbox right
   where you stand), `fortune`, `theme crt`, `neofetch`, tab completion

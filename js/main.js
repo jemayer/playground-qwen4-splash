@@ -35,6 +35,18 @@ type();
 // ── design ideas (fed to the shell's `fortune` command) ──
 let lastIdea = -1;
 
+// bare shapes — padArt() handles all centering (no baked-in spaces!);
+// the stpauli theme swaps the logo for the famous skull (lines pre-padded
+// to equal width so the outline stays straight)
+const SKULL_ART = [
+  '   .-"""-.   ',
+  '  /  o o  \\  ',
+  '  |   ^   |  ',
+  '  |  \\_/  |  ',
+  '   \\  -  /   ',
+  "    '---'    ",
+];
+
 const ideas = [
   ["“Make the boring path the beautiful path.”", "// on defaults"],
   ["“If it can be a keyboard shortcut, it should be.”", "// on power users"],
@@ -106,8 +118,8 @@ function crtPower() {
 
 // ── theme toggle: dark → crt → light ───────────────────
 const root = document.documentElement;
-const THEME_ORDER = ["dark", "crt", "light"];
-const THEME_GLYPH = { dark: "◐", crt: "▤", light: "☀" };
+const THEME_ORDER = ["dark", "crt", "light", "stpauli"];
+const THEME_GLYPH = { dark: "◐", crt: "▤", light: "☀", stpauli: "⚽" };
 const themeBtn = document.getElementById("themeToggle");
 
 function applyTheme(name) {
@@ -396,7 +408,10 @@ if (shellInput) {
   let cwd = "~";
   let tabS = null; // { prefix, hits, i, shown } — completion session state
 
-  function promptStr() { return "guest@design:" + (cwd === "~" ? "~" : cwd) + "$ "; }
+  function promptStr() {
+    const host = root.dataset.theme === "stpauli" ? "millerntor" : "design";
+    return "guest@" + host + ":" + (cwd === "~" ? "~" : cwd) + "$ ";
+  }
 
   function setCwd(next) {
     cwd = next;
@@ -462,7 +477,7 @@ if (shellInput) {
       print("                     about · photos · photo-01..03");
       print("  ls [photos]        list the site — or the photo set");
       print("  photos             the photo set, with exif");
-      print("  theme [name]       cycle, or set: dark · crt · light");
+      print("  theme [name]       cycle, or set: dark · crt · light · stpauli");
       print("  fortune            one design idea, freshly hallucinated");
       print("  neofetch           system info, but make it fashion");
       print("  whoami · uname · pwd · date · echo · history · clear");
@@ -561,12 +576,15 @@ if (shellInput) {
 
     theme(args) {
       const t = (args[0] || "").toLowerCase();
-      if (["dark", "crt", "light"].includes(t)) {
+      if (["dark", "crt", "light", "stpauli"].includes(t)) {
         applyTheme(t);
-        print("theme → " + t, "accent");
       } else {
         toggleTheme();
-        print("theme → " + root.dataset.theme, "accent");
+      }
+      print("theme → " + root.dataset.theme, "accent");
+      setCwd(cwd); // refresh prompt — the host changes with stpauli
+      if (root.dataset.theme === "stpauli") {
+        SKULL_ART.forEach((l) => print(l, "accent"));
       }
     },
 
@@ -581,7 +599,7 @@ if (shellInput) {
 
     neofetch() {
       // bare shapes — padArt() handles all centering (no baked-in spaces!)
-      const art = [
+      const art = root.dataset.theme === "stpauli" ? SKULL_ART : [
         "#",
         "###",
         "#####",
@@ -686,7 +704,7 @@ if (shellInput) {
       } else if (cmd === "ls") {
         pool = ["photos"];
       } else if (cmd === "theme") {
-        pool = ["dark", "crt", "light"];
+        pool = ["dark", "crt", "light", "stpauli"];
       } else {
         pool = [];
       }

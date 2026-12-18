@@ -41,8 +41,8 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   go through the two tokens — never hard-code a family in a component.
   New fonts need an import in the HTML page (note the Google Fonts
   subsetting gotcha below).
-- **Three themes**, cycled with `T` or the nav button: `dark → crt → light`.
-  Themes are pure CSS custom-property overrides on `[data-theme="…"]`.
+- **Four themes**, cycled with `T` or the nav button: `dark → crt → light →
+  stpauli`. Themes are pure CSS custom-property overrides on `[data-theme="…"]`.
   New components must use the tokens (`--bg`, `--bg-elev`, `--ink`,
   `--ink-dim`, `--accent`, `--accent-2`, `--line`, `--glow`) so they
   re-skin automatically in all three themes. No hard-coded colors except
@@ -56,6 +56,12 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   hints near the shell confused users once; keep shortcut docs in the man
   page. All shortcuts ignore keystrokes inside inputs — keep that guard
   when adding global handlers.
+- **stpauli theme extras**: brown-sepia photo thumbnails (lightbox stays
+  true-color), `guest@millerntor` shell prompt (via `promptStr()`), ASCII
+  skull as the neofetch logo and printed on `theme stpauli`, skull-crest SVG
+  in the nav (CSS-gated). **Do not embed official FC St. Pauli club assets —
+  the crest is a registered trademark**; the skull SVG/ASCII is a generic
+  homage. Textual references (club name, Millerntor, 1910) are fine.
 - Respect `prefers-reduced-motion`: animations/jitters are disabled there.
 
 ## Architecture conventions
@@ -146,9 +152,8 @@ From the reference project (`~/Code/agentic-coding/inkling2mini/Homepagedesign-p
 - Interactive shell v2: more commands (`history` persistence, `whisky`,
   `date --hamburg`), maybe command aliases
 - Degauss in all themes (currently CRT-gated by design — ask first)
-- **A fourth theme?** The token system makes color themes cheap, and fonts
-  are per-theme too (see Typography above) — a theme with different type is
-  a first-class option, not a refactor. Ask the user about the concept
+- ~~A fourth theme?~~ — done: `stpauli` (brown-white Kiez, ⚽, skull homage).
+  A fifth would follow the same recipe — ask the user about the concept
   first; taste matters here.
 
 User preferences observed: likes nerd humor with a wink ("lossy, like
