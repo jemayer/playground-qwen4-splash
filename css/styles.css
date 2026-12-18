@@ -1027,8 +1027,8 @@ body.lb-open { overflow: hidden; }
 .stamp-skull { display: none; }
 [data-theme="stpauli"] .stamp { display: none; }
 [data-theme="stpauli"] .stamp-skull {
-  display: block; position: absolute; top: -34px; right: -26px; z-index: 3;
-  width: 124px; height: 124px; border-radius: 50%;
+  display: block; position: absolute; top: -38px; right: -30px; z-index: 3;
+  width: 140px; height: 140px; border-radius: 50%;
   object-fit: cover; background: #000;
   border: 4px solid var(--ink);
   box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 30%, transparent);
