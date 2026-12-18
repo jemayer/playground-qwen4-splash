@@ -158,6 +158,9 @@ secret (documented in the `man keyboard(1)` section; a hint under the
 shell confused users, and the old colophon is gone). Text content: lorem ipsum or lightly fictionalized
 persona is fine; the author chapter's persona is modeled on the photo owner.
 **Important**: the author chapter carries the *original German prose* from
-coma.photography/about, deliberately untranslated (marked `LANG=de_DE`).
-Do not "fix" the language or translate it — the untranslated state is a
-deliberate decision by the user.
+coma.photography/about, deliberately untranslated (marked `LANG=de_DE`,
+with a source comment naming coma.photography/about as the borrowed
+source). The German section headlines (`Zwanzig Jahre…`, `Die große
+Liebe`, `Städte & Küsten`) are intentional; the `## career/signal/habitat`
+markers stay English on purpose. Do not "fix" the language or translate
+anything — the untranslated state is a deliberate decision by the user.

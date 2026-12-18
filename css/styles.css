@@ -327,6 +327,7 @@ kbd {
   color: var(--ink-dim); margin: -1.8rem 0 2.2rem;
 }
 .about__lang-hash { color: var(--accent); }
+.about__lang a { color: var(--accent); text-underline-offset: 3px; }
 .about__title {
   font-size: clamp(1.9rem, 4.4vw, 2.7rem);
   font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
