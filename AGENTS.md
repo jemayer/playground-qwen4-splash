@@ -10,9 +10,9 @@ A static website about design ideas. **One page**, plain HTML + CSS + JS,
 That constraint is a feature, not a limitation — keep it.
 
 ```
-index.html          the whole site: hero, principles, gallery, shell,
-                    htop, author chapter (ex-about, from coma.photography),
-                    man keyboard(1)
+index.html          the whole site: hero, boot log (00), principles,
+                    gallery, shell, htop, author chapter (ex-about,
+                    from coma.photography), man keyboard(1)
 css/styles.css      all styling, organized in commented sections; theme tokens at :root
 js/main.js          ALL behavior; every module is guarded by element-existence checks
 assets/img/         three webp photos (owner: Jens, from coma.photography)
@@ -65,8 +65,10 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
   put *essential* content outside the reveal system without testing JS-off.
 - **Output safety**: shell/lightbox output uses `textContent` (no innerHTML
   with user data). Keep it that way.
-- Section numbering in `index.html` is manual (`01`…`06` via `.section__num`)
+- Section numbering in `index.html` is manual (`00`…`06` via `.section__num`)
   and mirrored in the nav — update both when inserting sections.
+- The `00` boot log deliberately duplicates the README's setup story
+  (model/harness/hardware/quote) — keep both in sync when the setup changes.
 - The shell's photo list is **derived from the `.exif` figures in the DOM**
   (ids `photo-01…NN` by document order) — single source of truth. The
   lightbox deep-link map (`byName`) still hard-codes photo-01..03 → indices;

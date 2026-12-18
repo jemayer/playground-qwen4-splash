@@ -24,11 +24,13 @@ feel inevitable — built as plain HTML/CSS/JS to prove the point: a nerdy,
 modern site about design, with zero frameworks and zero build step. What
 starts as a landing page grows into a little universe:
 
-- **One page, six chapters** — hero, six design principles, an idea gallery,
-  an interactive shell, an "htop — where attention goes" process monitor,
-  an author chapter (adapted from an editorial photography layout:
-  EXIF-captioned photo cards, a career told as a git-log, a Montaigne
-  quote), and a man page for the keyboard (`man keyboard(1)`)
+- **One page, seven chapters** — a boot-log disclaimer (section 00: the
+  model, the harness, the hardware, and an outside verdict), six design
+  principles, an idea gallery, an interactive shell, an "htop — where
+  attention goes" process monitor, an author chapter (adapted from an
+  editorial photography layout: EXIF-captioned photo cards, a career
+  told as a git-log, a Montaigne quote), and a man page for the
+  keyboard (`man keyboard(1)`)
 - **Three themes** — `dark → crt → light`, cycled with `T`. The CRT theme is
   the star: phosphor green, scanlines, a rolling refresh sweep, a `P`-key
   power-off with reboot flash, and a Konami-code (`↑↑↓↓←→←→ba`) degauss

@@ -1,5 +1,11 @@
 /* design_ideas — plain JS, no dependencies */
 
+// ── boot log: sequential line reveal (JS-off & reduced-motion: static) ──
+const postLog = document.getElementById("postLog");
+if (postLog && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  postLog.classList.add("post-anim");
+}
+
 // ── typewriter in the hero terminal (index only) ──────
 const line = document.getElementById("typeline");
 if (line) {
@@ -429,7 +435,7 @@ if (shellInput) {
       print("available commands:", "accent");
       print("  help               this list");
       print("  ls [-la]           list the site's contents");
-      print("  cat <file>         principles · gallery · about");
+      print("  cat <file>         disclaimer · principles · gallery · about");
       print("  cd/open <where>    principles · gallery · shell · processes");
       print("                     about · photos · photo-01..03");
       print("  ls [photos]        list the site — or the photo set");
@@ -447,6 +453,7 @@ if (shellInput) {
       const target = (args.find((a) => !a.startsWith("-")) || "").toLowerCase().replace(/\/+$/, "");
       if (cwd === "photos" || target === "photos") { listPhotos(long); return; }
       const rows = [
+        ["-rw-r--r--", "00-disclaimer.txt", "what this is — section 00"],
         ["drwxr-xr-x", "principles.md", "six heuristics, all load-bearing"],
         ["drwxr-xr-x", "gallery/", "four specimens, pinned like beetles"],
         ["drwxr-xr-x", "processes/", "attention monitor (htop)"],
@@ -462,7 +469,11 @@ if (shellInput) {
 
     cat(args) {
       const f = (args[0] || "").toLowerCase();
-      if (f.startsWith("princ")) {
+      if (f.startsWith("00") || f.startsWith("dis")) {
+        print("playground, not product: qwen4-35b-a3b via splash/pi", "accent");
+        print("on a m1 max — the full POST log is section 00 above.");
+        print("the repo's README.md tells the same story.", "dim");
+      } else if (f.startsWith("princ")) {
         print("# core principles", "accent");
         print("01  whitespace is structure      [layout::spacing]");
         print("02  contrast is hierarchy        [type::scale]");
@@ -484,7 +495,7 @@ if (shellInput) {
       } else if (f.startsWith("gal")) {
         print("gallery: four specimens — see `cd gallery`");
       } else {
-        print("cat: " + (f || "") + ": no such file. try: principles, gallery, about", "err");
+        print("cat: " + (f || "") + ": no such file. try: disclaimer, principles, gallery, about", "err");
       }
     },
 
@@ -647,7 +658,7 @@ if (shellInput) {
       if (parts.length === 1) {
         pool = COMMAND_NAMES;
       } else if (cmd === "cat") {
-        pool = ["principles", "gallery", "about", ...PHOTO_TARGETS];
+        pool = ["disclaimer", "principles", "gallery", "about", ...PHOTO_TARGETS];
       } else if (cmd === "cd" || cmd === "open") {
         pool = [...SECTIONS, "photos", "..", "~", "about", ...PHOTO_TARGETS];
       } else if (cmd === "ls") {

@@ -562,6 +562,50 @@ body.lb-open { overflow: hidden; }
   overflow-x: auto; color: var(--ink);
 }
 
+/* ══ BOOT LOG (section 00) ═════════════════════════ */
+
+.post { position: relative; }
+
+.post__log {
+  padding: 1.1rem 1.3rem; font-size: .82rem; line-height: 1.75;
+  overflow-x: auto;
+}
+.post__line { display: block; white-space: pre; }
+.post__ok { color: var(--accent); }
+.post__warn { color: var(--accent-2); }
+.post__rule { color: var(--ink-dim); }
+.post__quote { color: var(--ink); }
+.post__attr { color: var(--ink-dim); }
+
+/* sequential reveal — only when JS added .post-anim (JS-off: static) */
+.post-anim .post__line {
+  opacity: 0;
+  animation: post-line-in .3s ease both;
+  animation-delay: calc(var(--i) * .22s);
+}
+@keyframes post-line-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.post__fine {
+  margin-top: .8rem; font-size: .72rem; text-align: center;
+}
+
+/* the rubber stamp (touch of D) */
+.stamp {
+  position: absolute; top: 10px; right: 16px; z-index: 2;
+  transform: rotate(-11deg);
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent-2);
+  border: 2px solid var(--accent-2); border-radius: 6px;
+  padding: .28rem .75rem .22rem;
+  opacity: .7;
+  pointer-events: none;
+  text-shadow: 0 0 10px var(--glow);
+}
+
 /* ══ HTOP — attention monitor ═════════════════════════ */
 
 .sr-only {
@@ -637,6 +681,7 @@ body.lb-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .htop-meter-fill { transition: none; }
+  .post-anim .post__line { animation: none; opacity: 1; }
 }
 
 /* ══ CRT THEME — phosphor green ═════════════════════ */
