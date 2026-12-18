@@ -440,9 +440,6 @@ if (shellInput) {
       print("  whoami · uname · pwd · date · echo · history · clear");
       print("  sudo <cmd>         you know how this goes");
       print("  exit               there is no exit");
-      print("");
-      print("keyboard: [t] themes · [p] power off (crt only)", "dim");
-      print("          ↑↑↓↓←→←→ba degauss (crt only) — try it", "dim");
     },
 
     ls(args) {

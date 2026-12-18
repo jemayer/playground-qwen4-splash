@@ -556,6 +556,12 @@ body.lb-open { overflow: hidden; }
 
 .section__sub code { color: var(--accent); }
 
+/* ── man page ── */
+.man__page {
+  padding: 1.1rem 1.3rem; font-size: .8rem; line-height: 1.6;
+  overflow-x: auto; color: var(--ink);
+}
+
 /* ══ HTOP — attention monitor ═════════════════════════ */
 
 .sr-only {

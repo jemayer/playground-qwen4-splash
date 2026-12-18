@@ -28,6 +28,7 @@
       <a href="#shell">shell</a>
       <a href="#processes">processes</a>
       <a href="#about">about</a>
+      <a href="#man">man</a>
     </nav>
     <button class="nav__theme" id="themeToggle" title="theme: dark [t] — click to cycle">◐</button>
   </header>
@@ -177,7 +178,6 @@
           <input id="shellInput" type="text" spellcheck="false" autocapitalize="off" aria-label="shell command input">
         </form>
       </div>
-      <p class="hint">shortcuts: <kbd>T</kbd> cycle themes · <kbd>P</kbd> cut the power (crt only) · <kbd>↑↑↓↓←→←→BA</kbd> degauss (crt only)</p>
     </section>
 
     <!-- ── PROCESSES ────────────────────────────────── -->
@@ -300,7 +300,7 @@
           <p class="about__prose-p">
             Professionally, I've been tumbling around the IT world in different
             roles for twenty years — developer, systems engineer, agile coach,
-            project &amp; programme manager, team lead in software architecture.
+            project &amp; programme manager, engineering manager in software architecture.
             Startups, international research institutions, German market leaders.
             It is not entirely impossible that you'll find the occasional article
             on these topics here as well.
@@ -309,7 +309,7 @@
           <div class="gitlog">
             <div class="gitlog__row">
               <code class="gitlog__hash">a4f9c21</code>
-              <span class="gitlog__msg">team lead — software architecture, US parcel market</span>
+              <span class="gitlog__msg">engineering manager — software architecture, US parcel market</span>
               <code class="gitlog__ref">HEAD → main</code>
               <span class="gitlog__date">2019 · now</span>
             </div>
@@ -321,13 +321,13 @@
             </div>
             <div class="gitlog__row">
               <code class="gitlog__hash">c1d55aa</code>
-              <span class="gitlog__msg">systems engineering @ research institute (international)</span>
+              <span class="gitlog__msg">systems engineering @ international research institute</span>
               <code class="gitlog__ref">tag/v3.0</code>
               <span class="gitlog__date">2009 · 2014</span>
             </div>
             <div class="gitlog__row">
               <code class="gitlog__hash">0be7f42</code>
-              <span class="gitlog__msg">developer @ tiny startup, big ideas, cheap coffee</span>
+              <span class="gitlog__msg">developer @ startup, big ideas, cheap coffee</span>
               <code class="gitlog__ref">tag/v0.1</code>
               <span class="gitlog__date">2004 · 2009</span>
             </div>
@@ -393,6 +393,47 @@
         </section>
 
         <p class="about__outro dim reveal">[ end of transmission — <a href="#top">back to top</a> ]</p>
+      </div>
+    </section>
+
+    <!-- ── MAN PAGE ────────────────────────────────────── -->
+    <section class="section" id="man">
+      <div class="section__head">
+        <span class="section__num">06</span>
+        <h2>man keyboard(1)</h2>
+        <p class="section__sub">the manual, for the mechanically inclined</p>
+      </div>
+
+      <div class="terminal man reveal">
+        <div class="terminal__bar">
+          <span class="dot dot--r"></span>
+          <span class="dot dot--y"></span>
+          <span class="dot dot--g"></span>
+          <span class="terminal__title">man — keyboard(1)</span>
+        </div>
+        <pre class="man__page">KEYBOARD(1)        design_ideas manual         KEYBOARD(1)
+
+NAME
+       keyboard — built-in keyboard shortcuts
+
+SYNOPSIS
+       T   P   ↑ ↑ ↓ ↓ ← → ← → B A
+
+DESCRIPTION
+       T            cycle themes: dark → crt → light
+       P            power the tube off and on again
+                    (crt theme only)
+       ↑↑↓↓←→←→BA   degauss the screen (crt theme only)
+
+ENVIRONMENT
+       prefers-reduced-motion disables all animations,
+       including the ones you were looking forward to.
+
+NOTES
+       shortcuts ignore keystrokes inside inputs.
+       the shell keeps its own secrets: type `help`.
+
+December 2026                        design_ideas(1)</pre>
       </div>
     </section>
 
