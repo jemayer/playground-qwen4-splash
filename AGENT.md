@@ -1,0 +1,127 @@
+# AGENT.md — design_ideas
+
+Context for AI agents (or humans) continuing this project. Read this before
+touching code; it records decisions, constraints, and hard-won gotchas.
+
+## What this is
+
+A static website about design ideas. Two pages, plain HTML + CSS + JS,
+**no build step, no frameworks, no dependencies** (except Google Fonts).
+That constraint is a feature, not a limitation — keep it.
+
+```
+index.html          landing: hero terminal, principles, gallery, htop, generator, shell, colophon
+about.html          bio page (adapted from coma.photography/about), photos + lightbox
+css/styles.css      all styling, organized in commented sections; theme tokens at :root
+js/main.js          ALL behavior; every module is guarded by element-existence checks
+assets/img/         three webp photos (owner: Jens, from coma.photography)
+```
+
+Preview: `python3 -m http.server 8000` → http://localhost:8000
+(Also works via file:// — see "file:// constraints" below.)
+
+## Design language
+
+- **Everything is monospace** (JetBrains Mono). This was a deliberate user
+  choice — do not reintroduce a proportional font without asking.
+- **Three themes**, cycled with `T` or the nav button: `dark → crt → light`.
+  Themes are pure CSS custom-property overrides on `[data-theme="…"]`.
+  New components must use the tokens (`--bg`, `--bg-elev`, `--ink`,
+  `--ink-dim`, `--accent`, `--accent-2`, `--line`, `--glow`) so they
+  re-skin automatically in all three themes. No hard-coded colors except
+  traffic-light dots and error red.
+- **CRT theme extras** (crt-only): scanlines + vignette as `body::before/::after`
+  (z-index 500/501, above everything including the lightbox), rolling sweep
+  band (`.crt-sweep`, z-498), phosphor text glows, green-tinted B&W photos
+  (thumbnails only — the lightbox stays true-color on purpose).
+- Keyboard: `T` theme, `P` power-off (CRT only), Konami `↑↑↓↓←→←→ba` degauss
+  (CRT only), `G` jump to generator. All shortcuts ignore keystrokes inside
+  inputs — keep that guard when adding global handlers.
+- Respect `prefers-reduced-motion`: animations/jitters are disabled there.
+
+## Architecture conventions
+
+- **One JS file** (`js/main.js`), no modules. Each feature is a block guarded
+  by `document.getElementById(...)` existence checks, because the same file
+  runs on both pages. **This guard pattern is load-bearing**: an unguarded
+  `genBtn.addEventListener` once crashed the whole script on about.html and
+  silently hid every `.reveal` section (they start at opacity 0 until the
+  IntersectionObserver adds `.in`). Never add unguarded element access.
+- **Reveal system**: elements with `.reveal` are invisible until scrolled
+  into view. Any new content in a `.reveal` container is fine; just don't
+  put *essential* content outside the reveal system without testing JS-off.
+- **Output safety**: shell/lightbox output uses `textContent` (no innerHTML
+  with user data). Keep it that way.
+- Section numbering in `index.html` is manual (`01`…`06` via `.section__num`)
+  and mirrored in the nav — update both when inserting sections.
+- The htop process table and shell photo list **duplicate data that lives in
+  `about.html`** (`.exif` figures: title/location/camera/file). There is no
+  build step to share it; if photos change, update: the figure markup,
+  `PHOTOS` in main.js, and the `byName` deep-link map. (Deliberate trade-off.)
+
+## Key mechanisms
+
+- **Lightbox** (about.html): figures carry `data-title/location/camera/file/frame`;
+  JS collects them into `shots[]`. Deep link: `about.html?photo=photo-02`
+  (or a raw filename) auto-opens the viewer, then cleans the URL.
+- **Thumbnails**: `object-fit: cover` in a wide band crops heavily; each
+  `<img>` has an inline `object-position` tuned so faces are centered
+  (about-01: `50% 20%`, analogue-00065: `50% 35%`, about-03: `50% 20%`).
+  If images are swapped, re-tune these by *looking at the photos*.
+- **Shell** (index): `cwd` state makes `cd photos` real (prompt changes);
+  tab completion is token-aware — it completes the LAST word, with per-command
+  pools (`cd/open` → sections+photos, `cat` → files+photos, `theme` → names).
+  Completion sessions track `{hits, i, shown}` where `shown` is the FULL
+  line value (a past bug compared token-vs-whole-value and froze cycling).
+- **CRT power-off**: `.shutdown` overlay with `is-on` (collapse to line →
+  black → message) then `is-booting` (line blooms open → clear). `crtBusy`
+  flag prevents re-trigger.
+- **neofetch**: rendered as ONE `white-space: pre` block (`.shell__line--pre`),
+  columns via `padEnd`. ASCII art is stored as BARE shapes (`#`, `###`, …) —
+  `padArt()` does all centering; never bake leading spaces into art lines
+  (that once produced a leaning diamond).
+
+## Gotchas (each one cost us debugging time)
+
+1. **file:// constraints**: `history.replaceState` with a URL throws
+   SecurityError on `file://` (origin null) — it's wrapped in try/catch.
+   Avoid any API that requires a secure/HTTP origin. The site must keep
+   working when index.html is double-clicked.
+2. **Google Fonts subsets**: JetBrains Mono's latin subset does NOT include
+   Block Elements (U+2580–259F) — `▚`/`█` etc. fall back to random system
+   fonts and render broken. **Use only ASCII (or latin-subset) characters in
+   JS-generated art.** (The favicon still uses ▚ in an SVG data URI — harmless.)
+3. **Theme init order**: `applyTheme()` runs at script end; saved theme from
+   localStorage wins over `prefers-color-scheme`.
+4. **Mono metrics**: heading sizes were retuned once for monospace
+   (`clamp(2.2rem, 5.2vw, 3.9rem)` hero). New headings: keep them modest,
+   `letter-spacing: -.01em` or gentler.
+5. **`.reveal` + JS crash = invisible content.** When debugging "missing
+   content", check the console for errors FIRST — the symptom is silent.
+
+## Git conventions
+
+- Branch `main`, conventional commits (`feat:`, `fix:`, `docs:`, `style:`,
+  `refactor:`), scope optional and useful (`feat(shell): …`).
+- History so far: one squashed initial commit with the narrated build
+  history in its body (`git log` for the full story). Going forward: commit
+  frequently, small and scoped.
+
+## Backlog / unexplored ideas
+
+From the reference project (`~/Code/agentic-coding/inkling2mini/Homepagedesign-pi/`):
+
+- Fortune-cookie quotes (dashed-border box with `fortune` command label)
+- `neofetch`-style bio treatment for the about page
+- Hover photo previews (pixelated canvas → photo crossfade)
+- Header clock / "now playing" ticker
+- Interactive shell v2: more commands (`history` persistence, `whisky`,
+  `date --hamburg`), maybe command aliases
+- Degauss in all themes (currently CRT-gated by design — ask first)
+- A fourth theme? (the token system makes this cheap)
+
+User preferences observed: likes nerd humor with a wink ("lossy, like
+memories", zombie meetings), dislikes redundant content repeats, wants
+everything meaningful, appreciates when easter eggs are discoverable but
+secret (colophon hint). Text content: lorem ipsum or lightly fictionalized
+persona is fine; the about-page persona is modeled on the photo owner.
