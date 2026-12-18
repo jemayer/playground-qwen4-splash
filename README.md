@@ -38,15 +38,15 @@ starts as a landing page grows into a little universe:
 
 ## Run it
 
-No build, no install:
+No build, no install — pick whichever fits your setup:
 
 ```sh
-python3 -m http.server 8000
-# → http://localhost:8000
+python3 -m http.server 8000   # if Python is around
+npx serve .                   # if Node is around (no install needed)
 ```
 
-…or just open `index.html`. It even works from `file://` (that was a
-requirement, believe it or not).
+…or just open `index.html` directly. It even works from `file://`
+(that was a requirement, believe it or not).
 
 ## For agents continuing this
 
