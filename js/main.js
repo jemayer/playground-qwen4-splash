@@ -131,6 +131,28 @@ if (saved && THEME_ORDER.includes(saved)) applyTheme(saved);
 else if (window.matchMedia("(prefers-color-scheme: light)").matches) applyTheme("light");
 else applyTheme("dark");
 
+// ── burger menu (small widths) ────────────────────────
+const navToggle = document.getElementById("navToggle");
+const navEl = document.querySelector(".nav");
+if (navToggle && navEl) {
+  const setNav = (open) => {
+    navEl.classList.toggle("nav--open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "close menu" : "menu");
+  };
+  navToggle.addEventListener("click", () => {
+    setNav(!navEl.classList.contains("nav--open"));
+  });
+  navEl.querySelectorAll(".nav__links a").forEach((a) =>
+    a.addEventListener("click", () => setNav(false)));
+  document.addEventListener("click", (e) => {
+    if (navEl.classList.contains("nav--open") && !navEl.contains(e.target)) setNav(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navEl.classList.contains("nav--open")) setNav(false);
+  });
+}
+
 // ── cursor glow ───────────────────────────────────────
 const glow = document.querySelector(".cursor-glow");
 let gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy;
