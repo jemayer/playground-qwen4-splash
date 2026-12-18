@@ -738,6 +738,8 @@ if (shellInput) {
 
   print("design_ideas sh (1.0.0) — type `help` to begin", "dim");
   print("hint: `open photo-02` jumps straight into the viewer", "dim");
+  // the theme init ran before this block registered the hook — sync now
+  refreshShellPrompt();
 }
 
 // ── footer bits ───────────────────────────────────────
