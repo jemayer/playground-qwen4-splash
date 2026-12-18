@@ -22,8 +22,20 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
 
 ## Design language
 
-- **Everything is monospace** (JetBrains Mono). This was a deliberate user
-  choice — do not reintroduce a proportional font without asking.
+- **Typography is a per-theme decision, not an architecture rule.** Today
+  everything is monospace (JetBrains Mono) — the user's deliberate choice
+  for the current themes. The stacks live in two tokens: `--sans`
+  (body/UI text) and `--mono` (code/terminal/metadata), with `--sans`
+  currently aliased to `--mono` ("CLI mode", see `:root` in styles.css).
+  A **new theme may override either token with different fonts** — e.g. an
+  "editorial" theme with proportional body text while terminal chrome stays
+  mono. Guidance for such a theme: components that use `var(--mono)`
+  deliberately (nav, terminal windows, tags, EXIF metadata, git log, shell,
+  footer) should generally keep mono to preserve the CLI skeleton, while
+  prose, headings and cards follow `--sans`. All `font-family` declarations
+  go through the two tokens — never hard-code a family in a component.
+  New fonts need an import in both HTML pages (note the Google Fonts
+  subsetting gotcha below).
 - **Three themes**, cycled with `T` or the nav button: `dark → crt → light`.
   Themes are pure CSS custom-property overrides on `[data-theme="…"]`.
   New components must use the tokens (`--bg`, `--bg-elev`, `--ink`,
@@ -118,7 +130,10 @@ From the reference project (`~/Code/agentic-coding/inkling2mini/Homepagedesign-p
 - Interactive shell v2: more commands (`history` persistence, `whisky`,
   `date --hamburg`), maybe command aliases
 - Degauss in all themes (currently CRT-gated by design — ask first)
-- A fourth theme? (the token system makes this cheap)
+- **A fourth theme?** The token system makes color themes cheap, and fonts
+  are per-theme too (see Typography above) — a theme with different type is
+  a first-class option, not a refactor. Ask the user about the concept
+  first; taste matters here.
 
 User preferences observed: likes nerd humor with a wink ("lossy, like
 memories", zombie meetings), dislikes redundant content repeats, wants
