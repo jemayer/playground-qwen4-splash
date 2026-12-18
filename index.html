@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>~/design_ideas — a nerd's field guide</title>
+  <meta name="description" content="A static site about design ideas. Lorem ipsum included, obviously.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>▚</text></svg>">
+</head>
+<body>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="crt-sweep" aria-hidden="true"></div>
+
+  <!-- ── NAV ─────────────────────────────────────────────── -->
+  <header class="nav">
+    <a class="nav__logo" href="#top">
+      <span class="nav__prompt">❯</span> design_ideas<span class="cursor">_</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#principles">principles</a>
+      <a href="#gallery">gallery</a>
+      <a href="#processes">processes</a>
+      <a href="#generator">generator</a>
+      <a href="#shell">shell</a>
+      <a href="#colophon">colophon</a>
+      <a href="about.html">about</a>
+    </nav>
+    <button class="nav__theme" id="themeToggle" title="theme: dark [t] — click to cycle">◐</button>
+  </header>
+
+  <!-- ── HERO ────────────────────────────────────────────── -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <p class="hero__kicker">$ cat ideas.md | head -n ∞</p>
+        <h1 class="hero__title">
+          Design is<br>
+          <span class="hero__accent">thinking</span> made<br>
+          visible.
+        </h1>
+        <p class="hero__sub">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut
+          perspiciatis unde omnis iste natus error sit voluptatem. A field
+          guide to the small decisions that make software feel inevitable.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#principles">read the notes</a>
+          <a class="btn btn--ghost" href="#generator">generate an idea ⌘G</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="decorative terminal window">
+        <div class="terminal__bar">
+          <span class="dot dot--r"></span>
+          <span class="dot dot--y"></span>
+          <span class="dot dot--g"></span>
+          <span class="terminal__title">zsh — design@local</span>
+        </div>
+        <div class="terminal__body">
+          <p><span class="t-prompt">❯</span> <span id="typeline" class="t-cmd"></span><span class="cursor">▊</span></p>
+          <pre class="t-output">
+╭─────────────────────────────────────╮
+│  design principle #001              │
+│  "good defaults beat good opinions" │
+╰─────────────────────────────────────╯
+          </pre>
+          <p class="t-dim"># ship it. then iterate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MARQUEE ─────────────────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>whitespace is a feature ✦ contrast is kindness ✦ latency is a design material ✦ empty states are UI ✦ defaults are decisions ✦ affordances over instructions ✦&nbsp;</span><span>whitespace is a feature ✦ contrast is kindness ✦ latency is a design material ✦ empty states are UI ✦ defaults are decisions ✦ affordances over instructions ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ── PRINCIPLES ──────────────────────────────────── -->
+    <section class="section" id="principles">
+      <div class="section__head">
+        <span class="section__num">01</span>
+        <h2>Core principles</h2>
+        <p class="section__sub">Lorem ipsum dolor sit amet — six heuristics for people who ship.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__icon">◧</div>
+          <h3>Whitespace is structure</h3>
+          <p>Nullam commodo, augue in faucibus volutpat, nibh odio gravida nunc. Space does the work that borders pretend to do.</p>
+          <code class="card__tag">layout::spacing</code>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">◍</div>
+          <h3>Contrast is hierarchy</h3>
+          <p>Cras ultricies ligula sed magna dictum porta. If everything shouts, the important thing is deaf.</p>
+          <code class="card__tag">type::scale</code>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">⌁</div>
+          <h3>Motion is feedback</h3>
+          <p>Donec lobortis turpis eu metus euismod, non vestibulum lorem tincidunt. Animation should answer: "did it work?"</p>
+          <code class="card__tag">motion::ease</code>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">⌗</div>
+          <h3>Defaults are decisions</h3>
+          <p>Vestibulum ante ipsum primis in faucibus orci. Every pref you ship is a vote for a way of life.</p>
+          <code class="card__tag">config::opinionated</code>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">◇</div>
+          <h3>Edge cases are the product</h3>
+          <p>Pellentesque habitant morbi tristique senectus. The empty state, the 404, the 10,000-item list — that's the real UI.</p>
+          <code class="card__tag">states::everything</code>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">⏛</div>
+          <h3>Latency is a material</h3>
+          <p>Fusce dapibus, tellus ac cursus commodo. Speed you can feel beats features you can read about.</p>
+          <code class="card__tag">perf::ux</code>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── GALLERY ─────────────────────────────────────── -->
+    <section class="section" id="gallery">
+      <div class="section__head">
+        <span class="section__num">02</span>
+        <h2>Idea gallery</h2>
+        <p class="section__sub">Lorem ipsum — specimens, pinned like beetles.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="spec reveal">
+          <div class="spec__canvas spec__canvas--a"><span>01</span></div>
+          <figcaption><b>Monospace maximalism</b> — everything is a grid, including the grid.</figcaption>
+        </figure>
+        <figure class="spec reveal">
+          <div class="spec__canvas spec__canvas--b"><span>02</span></div>
+          <figcaption><b>Brutist palette</b> — one accent color, zero apologies.</figcaption>
+        </figure>
+        <figure class="spec reveal">
+          <div class="spec__canvas spec__canvas--c"><span>03</span></div>
+          <figcaption><b>Generative borders</b> — CSS gradients doing art's job.</figcaption>
+        </figure>
+        <figure class="spec reveal">
+          <div class="spec__canvas spec__canvas--d"><span>04</span></div>
+          <figcaption><b>Dense dashboards</b> — data is the decoration.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── GENERATOR ───────────────────────────────────── -->
+    <!-- ── PROCESSES ────────────────────────────────── -->
+    <section class="section" id="processes">
+      <div class="section__head">
+        <span class="section__num">03</span>
+        <h2>htop — where attention goes</h2>
+        <p class="section__sub">Attention is the scarce resource. CPU% = who's getting it, MEM% = how complex they are.</p>
+      </div>
+
+      <div class="terminal htop reveal">
+        <div class="terminal__bar">
+          <span class="dot dot--r"></span>
+          <span class="dot dot--y"></span>
+          <span class="dot dot--g"></span>
+          <span class="terminal__title">design@local — htop</span>
+        </div>
+        <div class="htop-head">
+          <div class="htop-meters" id="htopMeters"></div>
+          <div class="htop-stats" id="htopStats"></div>
+        </div>
+        <table class="htop-table">
+          <caption class="sr-only">Running processes of the design process</caption>
+          <thead><tr><th>PID</th><th>USER</th><th>S</th><th>CPU%</th><th>MEM%</th><th>TIME+</th><th>COMMAND</th></tr></thead>
+          <tbody id="htopBody"></tbody>
+        </table>
+        <div class="htop-keys" aria-hidden="true"><span>F1</span>help <span>F5</span>tree <span>F9</span>kill <span>F10</span>quit</div>
+      </div>
+    </section>
+
+    <section class="section section--center" id="generator">
+      <div class="section__head">
+        <span class="section__num">04</span>
+        <h2>Idea generator</h2>
+        <p class="section__sub">Stuck? Let the machine hallucinate a direction.</p>
+      </div>
+
+      <blockquote class="quote reveal">
+        <p id="quoteText" class="quote__text">“Press the button.”</p>
+        <footer class="quote__meta">
+          <span id="quoteMeta">// generated locally, no API required</span>
+        </footer>
+      </blockquote>
+
+      <button class="btn btn--primary btn--big" id="genBtn">reroll ⏎</button>
+      <p class="hint">tip: press <kbd>G</kbd> anywhere, or <kbd>T</kbd> to cycle themes (dark → crt → light)</p>
+      <p class="hint crt-only">crt mode: press <kbd>P</kbd> to cut the power ⏻</p>
+    </section>
+
+    <!-- ── COLOPHON ────────────────────────────────────── -->
+    <!-- ── SHELL ───────────────────────────────────── -->
+    <section class="section" id="shell">
+      <div class="section__head">
+        <span class="section__num">05</span>
+        <h2>Interactive shell</h2>
+        <p class="section__sub">everything here is a command — try <code>help</code>, <code>ls</code>, or <code>open photo-02</code></p>
+      </div>
+
+      <div class="terminal shell reveal" id="shellTerm">
+        <div class="terminal__bar">
+          <span class="dot dot--r"></span>
+          <span class="dot dot--y"></span>
+          <span class="dot dot--g"></span>
+          <span class="terminal__title">guest@design — sh</span>
+        </div>
+        <div class="shell__out" id="shellOut" aria-live="polite"></div>
+        <form class="shell__row" id="shellForm" autocomplete="off">
+          <span class="shell__prompt" id="shellPrompt">guest@design:~$&nbsp;</span>
+          <input id="shellInput" type="text" spellcheck="false" autocapitalize="off" aria-label="shell command input">
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="colophon">
+      <div class="section__head">
+        <span class="section__num">06</span>
+        <h2>Colophon</h2>
+      </div>
+      <div class="colophon reveal">
+        <pre>
+$ whoami
+you, reading the colophon. respect.
+
+built with   : plain html + css + js (no build step, no framework)
+typeface     : JetBrains Mono — everything, all the way down
+palette      : see css custom properties — they're right there, read them
+principles   : ship small, iterate loudly, credit your dependencies
+license      : do whatever, it's lorem ipsum
+easter eggs  : [t] cycle themes · [p] crt power · ↑↑↓↓←→←→ba ???</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── CRT POWER-OFF OVERLAY (crt theme only) ── -->
+  <div class="shutdown" id="shutdown" hidden>
+    <div class="shutdown-line"></div>
+    <p class="shutdown-msg">· de-energizing cathode ·</p>
+  </div>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> design_ideas — rendered at <span id="fps" class="dim"></span> fps of pure vibes</p>
+    <p class="dim">[ end of transmission ]</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
