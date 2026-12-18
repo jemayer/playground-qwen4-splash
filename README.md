@@ -1,5 +1,8 @@
 # design_ideas ▚ a static-site playground
 
+**▶ Live: <https://jemayer.github.io/playground-qwen4-splash/>** — deployed
+from `main` via GitHub Pages; every push redeploys automatically.
+
 > "For a 3B-active model running on a 2021 laptop at those speeds, that's a
 > strong result." — Claude, after examining this codebase
 

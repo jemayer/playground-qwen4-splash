@@ -16,9 +16,13 @@ index.html          the whole site: hero, boot log (00), principles,
 css/styles.css      all styling, organized in commented sections; theme tokens at :root
 js/main.js          ALL behavior; every module is guarded by element-existence checks
 assets/img/         three webp photos (owner: Jens, from coma.photography)
+assets/readme/      screenshots used by README.md
+assets/og.png       1200x630 social preview, CRT style (ImageMagick-rendered)
 ```
 
-Preview: `python3 -m http.server 8000` → http://localhost:8000
+Live: <https://jemayer.github.io/playground-qwen4-splash/> — GitHub Pages
+(legacy deploy, `main` at `/`); every push redeploys automatically.
+Local preview: `python3 -m http.server 8000` → http://localhost:8000
 (Also works via file:// — see "file:// constraints" below.)
 
 ## Design language
@@ -35,7 +39,7 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
   footer) should generally keep mono to preserve the CLI skeleton, while
   prose, headings and cards follow `--sans`. All `font-family` declarations
   go through the two tokens — never hard-code a family in a component.
-  New fonts need an import in both HTML pages (note the Google Fonts
+  New fonts need an import in the HTML page (note the Google Fonts
   subsetting gotcha below).
 - **Three themes**, cycled with `T` or the nav button: `dark → crt → light`.
   Themes are pure CSS custom-property overrides on `[data-theme="…"]`.
@@ -48,8 +52,10 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
   band (`.crt-sweep`, z-498), phosphor text glows, green-tinted B&W photos
   (thumbnails only — the lightbox stays true-color on purpose).
 - Keyboard: `T` theme, `P` power-off (CRT only), Konami `↑↑↓↓←→←→ba` degauss
-  (CRT only), `G` jump to generator. All shortcuts ignore keystrokes inside
-  inputs — keep that guard when adding global handlers.
+  (CRT only). On the site, these are documented in `06 man keyboard(1)` —
+  hints near the shell confused users once; keep shortcut docs in the man
+  page. All shortcuts ignore keystrokes inside inputs — keep that guard
+  when adding global handlers.
 - Respect `prefers-reduced-motion`: animations/jitters are disabled there.
 
 ## Architecture conventions
@@ -68,7 +74,9 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
 - Section numbering in `index.html` is manual (`00`…`06` via `.section__num`)
   and mirrored in the nav — update both when inserting sections.
 - The `00` boot log deliberately duplicates the README's setup story
-  (model/harness/hardware/quote) — keep both in sync when the setup changes.
+  (model/harness/hardware/quote) — and `assets/og.png` + the `og:` meta
+  tags carry the same story for social previews. Keep all of them in sync
+  when the setup changes.
 - The shell's photo list is **derived from the `.exif` figures in the DOM**
   (ids `photo-01…NN` by document order) — single source of truth. The
   lightbox deep-link map (`byName`) still hard-codes photo-01..03 → indices;
@@ -120,7 +128,8 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
 - Branch `main`, conventional commits (`feat:`, `fix:`, `docs:`, `style:`,
   `refactor:`), scope optional and useful (`feat(shell): …`).
 - **Commit locally, but do NOT push** unless the user explicitly asks.
-  Pushing is the user's call, every time.
+  Pushing is the user's call, every time. Note: pushing also redeploys
+  GitHub Pages (legacy deploy from `main`).
 - History so far: one squashed initial commit with the narrated build
   history in its body (`git log` for the full story). Going forward: commit
   frequently, small and scoped.
