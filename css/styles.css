@@ -98,7 +98,6 @@ a { color: inherit; }
 /* burger — only visible on small widths */
 .nav__burger {
   display: none;
-  margin-left: auto; /* push burger + theme toggle to the right edge on small widths */
   background: none; border: 1px solid var(--line); color: var(--ink);
   width: 2.2rem; height: 2.2rem; border-radius: 8px; cursor: pointer;
   flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -831,6 +830,9 @@ body.lb-open { overflow: hidden; }
   .hero { grid-template-columns: 1fr; }
 
   .nav__burger { display: flex; }
+
+  /* theme toggle + burger form the right-aligned button pair */
+  .nav__theme { margin-left: auto; }
 
   /* links become a dropdown panel under the sticky header */
   .nav__links {
