@@ -13,7 +13,9 @@ This repo is just a quick test/playground. I'm currently evaluating:
 
 No clickbait intended — it's one developer watching what a small active-parameter
 model can build when given a text editor, a shell, and an afternoon. The site
-itself is the artifact.
+itself is the artifact. And here is the afternoon, in tokens per second:
+
+![160.2 tok/s, TTFT 333 ms — the status bar while building this site](assets/readme/tps.webp)
 
 ## The idea
 
@@ -35,6 +37,29 @@ starts as a landing page grows into a little universe:
   page's lightbox), `theme crt`, `neofetch`, tab completion included
 - **All-monospace typography**, three photos with face-centered thumbnail
   crops, scroll reveals, and a footer FPS meter measuring "pure vibes"
+
+## A quick tour
+
+Three themes, cycled with `T` — dark · crt · light:
+
+<img src="assets/readme/dark.webp" alt="dark theme" width="32%">
+<img src="assets/readme/crt.webp" alt="CRT theme — phosphor green with scanlines" width="32%">
+<img src="assets/readme/light.webp" alt="light theme" width="32%">
+
+The htop section — the design process monitored as running processes
+(CPU% = who gets your attention, MEM% = how complex they are):
+
+![htop — where attention goes](assets/readme/htop.webp)
+
+The photo viewer on the about page — a lightbox with window decorations
+and an EXIF-style sidebar (dimensions are honestly measured, the checksum
+is vibes):
+
+![lightbox with EXIF sidebar](assets/readme/lightbox.webp)
+
+And the interactive shell — the site as a filesystem you can `cd` into:
+
+![interactive shell](assets/readme/shell.webp)
 
 ## Run it
 
