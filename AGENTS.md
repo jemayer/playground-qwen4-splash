@@ -60,8 +60,10 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   (brown `#604734`, red `#e2001a` — pulled from fcstpauli.com's CSS),
   brown-sepia photo thumbnails (lightbox stays true-color),
   `guest@millerntor` shell prompt (via `promptStr()`; applyTheme also
-  swaps the shell title and neofetch head through the `refreshShellPrompt`
-  hook), ASCII skull as the neofetch logo and printed on `theme stpauli`,
+  swaps every terminal title — hero zsh, shell, htop — via the
+  `data-title-stpauli` attribute, defaults captured before the first
+  applyTheme, plus the neofetch head; the prompt refreshes through the
+  `refreshShellPrompt` hook), ASCII skull as the neofetch logo and printed on `theme stpauli`,
   famous St. Pauli skull as a round sticker (`.stamp-skull`) replacing the
   experimental badge, official crest image in the nav (CSS-gated), plus a
   **punk zine layer** (`.paper-grain` overlay div +

@@ -131,10 +131,9 @@ function applyTheme(name) {
     themeBtn.textContent = THEME_GLYPH[name] || "◐";
     themeBtn.title = `theme: ${name} [t] — click to cycle`;
   }
-  const shellTitle = document.getElementById("shellTitle");
-  if (shellTitle) {
-    shellTitle.textContent = name === "stpauli" ? "guest@millerntor — sh" : "guest@design — sh";
-  }
+  document.querySelectorAll("[data-title-stpauli]").forEach((el) => {
+    el.textContent = name === "stpauli" ? el.dataset.titleStpauli : el.dataset.titleDefault;
+  });
   if (refreshShellPrompt) refreshShellPrompt();
 }
 
@@ -144,6 +143,12 @@ function toggleTheme() {
 }
 
 if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+
+// remember each swappable title's default text before the first applyTheme
+// runs, so leaving stpauli restores it
+document.querySelectorAll("[data-title-stpauli]").forEach((el) => {
+  el.dataset.titleDefault = el.textContent;
+});
 
 const saved = localStorage.getItem("theme");
 if (saved && THEME_ORDER.includes(saved)) applyTheme(saved);
