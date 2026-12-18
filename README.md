@@ -61,6 +61,15 @@ And the interactive shell — the site as a filesystem you can `cd` into:
 
 ![interactive shell](assets/readme/shell.webp)
 
+## A note on content
+
+The site's text is a mixture: the about page adapts content from my real
+homepage — [coma.photography](https://coma.photography/about/) — including
+the photographs, which are mine. Everything else is "Lorem Ipsum, let the
+AI talk": the design principles, the shell's personality, the htop process
+list — invented on the spot. Any resemblance to actual design wisdom is
+probably coincidental. ;-)  
+
 ## Run it
 
 No build, no install — pick whichever fits your setup:
