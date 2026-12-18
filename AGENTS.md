@@ -115,6 +115,8 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
 
 - Branch `main`, conventional commits (`feat:`, `fix:`, `docs:`, `style:`,
   `refactor:`), scope optional and useful (`feat(shell): …`).
+- **Commit locally, but do NOT push** unless the user explicitly asks.
+  Pushing is the user's call, every time.
 - History so far: one squashed initial commit with the narrated build
   history in its body (`git log` for the full story). Going forward: commit
   frequently, small and scoped.
