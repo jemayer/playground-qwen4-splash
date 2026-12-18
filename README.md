@@ -6,7 +6,7 @@
 This repo is just a quick test/playground. I'm currently evaluating:
 
 - **Model**: `qwen4-35b-a3b` — `mlx-community/Qwen4-35B-A3B-oQ4e-mtp`
-- **Speculative decoding**: the default draft model of [Splash](https://github.com/ml-explore/splash)
+- **Speculative decoding**: the default draft model of [Splash](https://github.com/incoai/splash)
   (run via a fork for Apple Silicon M1: [paperniuk/splash](https://github.com/paperniuk/splash))
 - **Harness**: [pi](https://pi.dev)
 - **Hardware**: MacBook Pro M1 Max, 64 GB RAM
