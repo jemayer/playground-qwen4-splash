@@ -293,6 +293,12 @@ kbd {
 }
 .dim { color: var(--ink-dim); }
 
+.footer__gh {
+  color: var(--ink-dim); text-decoration: none;
+  transition: color .2s, text-shadow .2s;
+}
+.footer__gh:hover { color: var(--accent); text-shadow: 0 0 8px var(--glow); }
+
 /* ── reveal on scroll ───────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
