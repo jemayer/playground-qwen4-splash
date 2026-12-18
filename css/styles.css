@@ -329,12 +329,6 @@ kbd {
   margin: 2.5rem 0; max-width: none;
 }
 
-.about__outro {
-  font-family: var(--mono); font-size: .85rem;
-  text-align: center; margin-top: 3rem;
-}
-.about__outro a { color: var(--accent); }
-
 /* ── exif photo cards ── */
 .exif {
   background: var(--bg-elev); border: 1px solid var(--line);
@@ -564,7 +558,7 @@ body.lb-open { overflow: hidden; }
 
 /* ══ BOOT LOG (section 00) ═════════════════════════ */
 
-.post { position: relative; }
+.post { position: relative; overflow: visible; }
 
 .post__log {
   padding: 1.1rem 1.3rem; font-size: .82rem; line-height: 1.75;
@@ -594,7 +588,7 @@ body.lb-open { overflow: hidden; }
 
 /* the rubber stamp (touch of D) */
 .stamp {
-  position: absolute; top: 10px; right: 16px; z-index: 2;
+  position: absolute; top: -14px; right: -12px; z-index: 2;
   transform: rotate(-11deg);
   font-size: .7rem; font-weight: 700;
   letter-spacing: .22em; text-transform: uppercase;
