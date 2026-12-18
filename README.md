@@ -37,10 +37,11 @@ starts as a landing page grows into a little universe:
 - **Four themes** — `dark → crt → light → stpauli`, cycled with `T`. The CRT
   theme is the star: phosphor green, scanlines, a rolling refresh sweep, a
   `P`-key power-off with reboot flash, and a Konami-code (`↑↑↓↓←→←→ba`)
-  degauss. The `stpauli` theme is the Kiez edition: brown-white tokens
-  (club brown approximated), cream ink, ⚽ glyph, brown-tinted photos, a
-  `guest@millerntor` shell prompt, and an ASCII skull standing in for the
-  (trademarked) club crest in `neofetch`
+  degauss. The `stpauli` theme is the Kiez edition: the official club
+  colors (brown `#604734`, red `#e2001a`, white) on a light base, ⚽ glyph,
+  the official crest in the nav (owner-permitted, playground only),
+  brown-tinted photos, a `guest@millerntor` shell prompt, and an ASCII
+  skull in `neofetch`
 - **An interactive shell** — because everything on the site is a command:
   `ls`, `cd photos`, `open photo-02` (which opens the photo lightbox right
   where you stand), `fortune`, `theme crt`, `neofetch`, tab completion

@@ -56,12 +56,15 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   hints near the shell confused users once; keep shortcut docs in the man
   page. All shortcuts ignore keystrokes inside inputs — keep that guard
   when adding global handlers.
-- **stpauli theme extras**: brown-sepia photo thumbnails (lightbox stays
-  true-color), `guest@millerntor` shell prompt (via `promptStr()`), ASCII
-  skull as the neofetch logo and printed on `theme stpauli`, skull-crest SVG
-  in the nav (CSS-gated). **Do not embed official FC St. Pauli club assets —
-  the crest is a registered trademark**; the skull SVG/ASCII is a generic
-  homage. Textual references (club name, Millerntor, 1910) are fine.
+- **stpauli theme extras**: white-based tokens with the official club colors
+  (brown `#604734`, red `#e2001a` — pulled from fcstpauli.com's CSS),
+  brown-sepia photo thumbnails (lightbox stays true-color),
+  `guest@millerntor` shell prompt (via `promptStr()`), ASCII skull as the
+  neofetch logo and printed on `theme stpauli`, official crest image in the
+  nav (CSS-gated). **The official crest (`assets/img/fcstpauli.svg`,
+  downloaded from fcstpauli.com) is used with the owner's explicit
+  permission for this non-commercial playground only** — never extend it to
+  commercial use; the ASCII skull remains the generic homage.
 - Respect `prefers-reduced-motion`: animations/jitters are disabled there.
 
 ## Architecture conventions
