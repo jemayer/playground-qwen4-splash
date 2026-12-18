@@ -1027,11 +1027,11 @@ body.lb-open { overflow: hidden; }
 .stamp-skull { display: none; }
 [data-theme="stpauli"] .stamp { display: none; }
 [data-theme="stpauli"] .stamp-skull {
-  display: block; position: absolute; top: -24px; right: -18px; z-index: 3;
-  width: 86px; height: 86px; border-radius: 50%;
+  display: block; position: absolute; top: -34px; right: -26px; z-index: 3;
+  width: 124px; height: 124px; border-radius: 50%;
   object-fit: cover; background: #000;
-  border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 30%, transparent);
   transform: rotate(9deg);
 }
 
