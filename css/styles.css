@@ -589,7 +589,7 @@ body.lb-open { overflow: hidden; }
 /* the rubber stamp (touch of D) */
 .stamp {
   position: absolute; top: -14px; right: -12px; z-index: 2;
-  transform: rotate(-11deg);
+  transform: rotate(11deg);
   font-size: .7rem; font-weight: 700;
   letter-spacing: .22em; text-transform: uppercase;
   color: var(--accent-2);
