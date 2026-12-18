@@ -59,9 +59,12 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
 - **stpauli theme extras**: white-based tokens with the official club colors
   (brown `#604734`, red `#e2001a` — pulled from fcstpauli.com's CSS),
   brown-sepia photo thumbnails (lightbox stays true-color),
-  `guest@millerntor` shell prompt (via `promptStr()`), ASCII skull as the
-  neofetch logo and printed on `theme stpauli`, official crest image in the
-  nav (CSS-gated), plus a **punk zine layer** (`.paper-grain` overlay div +
+  `guest@millerntor` shell prompt (via `promptStr()`; applyTheme also
+  swaps the shell title and neofetch head through the `refreshShellPrompt`
+  hook), ASCII skull as the neofetch logo and printed on `theme stpauli`,
+  famous St. Pauli skull as a round sticker (`.stamp-skull`) replacing the
+  experimental badge, official crest image in the nav (CSS-gated), plus a
+  **punk zine layer** (`.paper-grain` overlay div +
   gated rules: sharp corners, 2px ink borders, hard offset shadows, cut-out
   rotated headlines, tape strips via `::before`, barrier-tape `border-image`
   stripes on marquee/footer, halftone dots on photos, red selection, club-
@@ -71,6 +74,9 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   downloaded from fcstpauli.com) is used with the owner's explicit
   permission for this non-commercial playground only** — never extend it to
   commercial use; the ASCII skull remains the generic homage.
+- **No smooth gradients in stpauli**: flat paint / hard stops only; the
+  hero accent ("thinking") is solid red (`--accent-2`); gallery specimens
+  and meter fills are flat or hard-striped.
 - Respect `prefers-reduced-motion`: animations/jitters are disabled there.
 
 ## Architecture conventions

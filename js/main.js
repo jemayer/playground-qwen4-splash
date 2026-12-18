@@ -121,6 +121,8 @@ const root = document.documentElement;
 const THEME_ORDER = ["dark", "crt", "light", "stpauli"];
 const THEME_GLYPH = { dark: "◐", crt: "▤", light: "☀", stpauli: "⚽" };
 const themeBtn = document.getElementById("themeToggle");
+// hook assigned by the shell block; applyTheme uses it to refresh the prompt
+let refreshShellPrompt = null;
 
 function applyTheme(name) {
   root.dataset.theme = name;
@@ -129,6 +131,11 @@ function applyTheme(name) {
     themeBtn.textContent = THEME_GLYPH[name] || "◐";
     themeBtn.title = `theme: ${name} [t] — click to cycle`;
   }
+  const shellTitle = document.getElementById("shellTitle");
+  if (shellTitle) {
+    shellTitle.textContent = name === "stpauli" ? "guest@millerntor — sh" : "guest@design — sh";
+  }
+  if (refreshShellPrompt) refreshShellPrompt();
 }
 
 function toggleTheme() {
@@ -412,6 +419,10 @@ if (shellInput) {
     const host = root.dataset.theme === "stpauli" ? "millerntor" : "design";
     return "guest@" + host + ":" + (cwd === "~" ? "~" : cwd) + "$ ";
   }
+  refreshShellPrompt = function () {
+    const el = document.getElementById("shellPrompt");
+    if (el) el.textContent = promptStr();
+  };
 
   function setCwd(next) {
     cwd = next;
@@ -618,7 +629,7 @@ if (shellInput) {
       ];
       const keyW = Math.max(...fields.map(([k]) => k.length)) + 2;
       const info = [
-        "guest@design_ideas",
+        root.dataset.theme === "stpauli" ? "guest@millerntor" : "guest@design_ideas",
         "─".repeat(keyW + 14),
         ...fields.map(([k, val]) => (k + ":").padEnd(keyW) + val),
       ];

@@ -1007,6 +1007,34 @@ body.lb-open { overflow: hidden; }
   pointer-events: none;
 }
 
+/* no gradients in the Kiez — flat paint and hard stops only */
+[data-theme="stpauli"] .hero__accent {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--accent-2);
+}
+[data-theme="stpauli"] .spec__canvas--b {
+  background: repeating-linear-gradient(-45deg, #e2001a 0 26px, #604734 26px 52px);
+}
+[data-theme="stpauli"] .spec__canvas--c {
+  background: conic-gradient(from 210deg,
+    #e2001a 0 90deg, #f6f3ed 90deg 180deg, #604734 180deg 270deg, #e2001a 270deg);
+}
+[data-theme="stpauli"] .htop-meter-fill { background: var(--accent-2); }
+
+/* the famous skull replaces the experimental badge — as a round sticker */
+.stamp-skull { display: none; }
+[data-theme="stpauli"] .stamp { display: none; }
+[data-theme="stpauli"] .stamp-skull {
+  display: block; position: absolute; top: -24px; right: -18px; z-index: 3;
+  width: 86px; height: 86px; border-radius: 50%;
+  object-fit: cover; background: #000;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+  transform: rotate(9deg);
+}
+
 /* ── responsive ─────────────────────────────────────── */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }

@@ -41,7 +41,10 @@ starts as a landing page grows into a little universe:
   colors (brown `#604734`, red `#e2001a`, white) on a light base, ⚽ glyph,
   the official crest in the nav (owner-permitted, playground only),
   brown-tinted photos with halftone print dots, a `guest@millerntor` shell
-  prompt, and an ASCII skull in `neofetch`. The theme also carries a punk
+  prompt, the famous St. Pauli skull as a round sticker on the boot log,
+  and an ASCII skull in `neofetch`. No gradients in this theme — flat paint
+  and hard stops only; the hero's "thinking" is solid red. The theme also
+  carries a punk
   zine layer: sharp corners, hard offset shadows, cut-out headlines, tape
   strips, barrier-tape stripes, halftone paper grain — one consistent rule
   set, no chaos
