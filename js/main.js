@@ -26,10 +26,7 @@ function type() {
 type();
 }
 
-// ── idea generator (index only) ───────────────────────
-const quoteText = document.getElementById("quoteText");
-const quoteMeta = document.getElementById("quoteMeta");
-const genBtn = document.getElementById("genBtn");
+// ── design ideas (fed to the shell's `fortune` command) ──
 let lastIdea = -1;
 
 const ideas = [
@@ -47,31 +44,10 @@ const ideas = [
   ["“If a tooltip needs a tooltip, delete the tooltip.”", "// on affordances"],
 ];
 
-function reroll() {
-  if (!quoteText || !quoteMeta) return;
-  let i;
-  do { i = Math.floor(Math.random() * ideas.length); } while (i === lastIdea);
-  lastIdea = i;
-  const [text, meta] = ideas[i];
-  // quick fade swap
-  quoteText.style.opacity = 0;
-  setTimeout(() => {
-    quoteText.textContent = text;
-    quoteMeta.textContent = meta;
-    quoteText.style.transition = "opacity .3s";
-    quoteText.style.opacity = 1;
-  }, 180);
-}
-if (genBtn) genBtn.addEventListener("click", reroll);
-
 // ── keyboard shortcuts ────────────────────────────────
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.matches("input, textarea")) return;
-  if (e.key === "g" || e.key === "G") {
-    const gen = document.getElementById("generator");
-    if (gen) { gen.scrollIntoView({ behavior: "smooth" }); reroll(); }
-  }
   if (e.key === "t" || e.key === "T") toggleTheme();
   if (e.key === "p" || e.key === "P") crtPower();
 });
@@ -169,7 +145,8 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-// ── photo lightbox (about page) ───────────────────────────
+// ── photo lightbox ─────────────────────────────────────────
+let openPhotoViewer = null; // exposed for the shell's `open photo-XX`
 const lb = document.getElementById("lightbox");
 if (lb) {
   const shots = [...document.querySelectorAll(".exif")].map((fig) => ({
@@ -255,7 +232,7 @@ if (lb) {
     if (e.key === "ArrowRight") show(idx + 1);
   });
 
-  // deep link: about.html?photo=photo-02 (or the raw filename) opens the viewer
+  // deep link: index.html?photo=photo-02 (or the raw filename) opens the viewer
   const wantPhoto = new URLSearchParams(location.search).get("photo");
   if (wantPhoto) {
     const byName = { "photo-01": 0, "photo-02": 1, "photo-03": 2 };
@@ -267,6 +244,8 @@ if (lb) {
       setTimeout(() => open(i), 350);
     }
   }
+
+  openPhotoViewer = open;
 }
 
 // ── htop: the attention monitor (index only) ────────────
@@ -397,13 +376,15 @@ if (shellInput) {
     if (el) el.textContent = promptStr();
   }
 
-  // photo set mirrors the .exif figures on about.html
-  const PHOTOS = [
-    { id: "photo-01", file: "about-01.webp", title: "EyeEm Berlin", loc: "Pelzerhaken, DE", cam: "Nikon FM3a" },
-    { id: "photo-02", file: "analogue-00065.webp", title: "Untitled", loc: "Hamburg, DE", cam: "Canon AE-1" },
-    { id: "photo-03", file: "about-03.webp", title: "Untitled", loc: "Hamburg, DE", cam: "LEICA Q2" },
-  ];
-  const SECTIONS = ["principles", "gallery", "processes", "htop", "generator", "colophon", "shell"];
+  // photo set derived from the .exif figures on this page (single source)
+  const PHOTOS = [...document.querySelectorAll(".exif")].map((fig, i) => ({
+    id: "photo-0" + (i + 1),
+    file: fig.dataset.file,
+    title: fig.dataset.title,
+    loc: fig.dataset.location,
+    cam: fig.dataset.camera,
+  }));
+  const SECTIONS = ["principles", "gallery", "shell", "processes", "htop", "colophon", "about"];
   const PHOTO_TARGETS = PHOTOS.flatMap((p) => [p.id, p.file]);
 
   function print(text, cls) {
@@ -449,12 +430,12 @@ if (shellInput) {
       print("  help               this list");
       print("  ls [-la]           list the site's contents");
       print("  cat <file>         principles · gallery · colophon · about");
-      print("  cd/open <where>    principles · gallery · processes · generator");
-      print("                     colophon · shell · about · photos · photo-01..03");
+      print("  cd/open <where>    principles · gallery · shell · processes");
+      print("                     colophon · about · photos · photo-01..03");
       print("  ls [photos]        list the site — or the photo set");
       print("  photos             the photo set, with exif");
       print("  theme [name]       cycle, or set: dark · crt · light");
-      print("  random             one design idea, freshly hallucinated");
+      print("  fortune            one design idea, freshly hallucinated");
       print("  neofetch           system info, but make it fashion");
       print("  whoami · uname · pwd · date · echo · history · clear");
       print("  sudo <cmd>         you know how this goes");
@@ -469,9 +450,8 @@ if (shellInput) {
         ["drwxr-xr-x", "principles.md", "six heuristics, all load-bearing"],
         ["drwxr-xr-x", "gallery/", "four specimens, pinned like beetles"],
         ["drwxr-xr-x", "processes/", "attention monitor (htop)"],
-        ["drwxr-xr-x", "generator/", "idea hallucinator"],
         ["drwxr-xr-x", "shell/", "you are here"],
-        ["-rw-r--r--", "about.md", "the author, in prose → about.html"],
+        ["-rw-r--r--", "about.md", "the author, in prose"],
         ["-rw-r--r--", "colophon", "credits, palette, secrets"],
         ["-rw-r--r--", "photos/", "three frames — `open photo-01`"],
       ];
@@ -498,7 +478,7 @@ if (shellInput) {
       } else if (f.startsWith("abou")) {
         print("Hej, I'm the author. Photographer, musician and whisky lover");
         print("from Hamburg — nordic not by nature, but nordic by choice.");
-        print("`, open about` to visit the full page →", "dim");
+        print("`, open about` to jump to the chapter →", "dim");
       } else if (PHOTOS.some((p) => p.id === f || p.file.toLowerCase() === f)) {
         const p = PHOTOS.find((p) => p.id === f || p.file.toLowerCase() === f);
         print(p.file, "accent");
@@ -530,15 +510,15 @@ if (shellInput) {
       }
       const map = {
         principles: ["principles", null], gallery: ["gallery", null],
-        processes: ["processes", null], htop: ["processes", null],
-        generator: ["generator", null], colophon: ["colophon", null],
         shell: ["shell", null],
-        about: [null, "about.html"],
+        processes: ["processes", null], htop: ["processes", null],
+        colophon: ["colophon", null],
+        about: ["about", null],
       };
-      const photo = PHOTOS.find((p) => p.id === t || p.file.toLowerCase() === t);
-      if (photo) {
-        print(`→ opening ${photo.id} (${photo.title}) in the viewer…`, "dim");
-        location.href = "about.html?photo=" + photo.id;
+      const photoIdx = PHOTOS.findIndex((p) => p.id === t || p.file.toLowerCase() === t);
+      if (photoIdx >= 0) {
+        print(`→ opening ${PHOTOS[photoIdx].id} (${PHOTOS[photoIdx].title}) in the viewer…`, "dim");
+        if (openPhotoViewer) openPhotoViewer(photoIdx);
         return;
       }
       if (map[t]) {
@@ -563,13 +543,14 @@ if (shellInput) {
       }
     },
 
-    random() {
+    fortune() {
       let i;
       do { i = Math.floor(Math.random() * ideas.length); } while (i === lastIdea);
       lastIdea = i;
       print(ideas[i][0], "accent");
       print(ideas[i][1], "dim");
     },
+    random() { cmds.fortune(); },
 
     neofetch() {
       // bare shapes — padArt() handles all centering (no baked-in spaces!)

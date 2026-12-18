@@ -5,13 +5,13 @@ touching code; it records decisions, constraints, and hard-won gotchas.
 
 ## What this is
 
-A static website about design ideas. Two pages, plain HTML + CSS + JS,
+A static website about design ideas. **One page**, plain HTML + CSS + JS,
 **no build step, no frameworks, no dependencies** (except Google Fonts).
 That constraint is a feature, not a limitation — keep it.
 
 ```
-index.html          landing: hero terminal, principles, gallery, htop, generator, shell, colophon
-about.html          bio page (adapted from coma.photography/about), photos + lightbox
+index.html          the whole site: hero, principles, gallery, shell,
+                    htop, author chapter (ex-about, from coma.photography), colophon
 css/styles.css      all styling, organized in commented sections; theme tokens at :root
 js/main.js          ALL behavior; every module is guarded by element-existence checks
 assets/img/         three webp photos (owner: Jens, from coma.photography)
@@ -53,10 +53,10 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
 
 ## Architecture conventions
 
-- **One JS file** (`js/main.js`), no modules. Each feature is a block guarded
-  by `document.getElementById(...)` existence checks, because the same file
-  runs on both pages. **This guard pattern is load-bearing**: an unguarded
-  `genBtn.addEventListener` once crashed the whole script on about.html and
+- **One JS file** (`js/main.js`), no modules. The site is a single page now,
+  but feature blocks stay guarded by `document.getElementById(...)` existence
+  checks — cheap insurance, and the pattern has already saved us once:
+  an unguarded `genBtn.addEventListener` once crashed the whole script and
   silently hid every `.reveal` section (they start at opacity 0 until the
   IntersectionObserver adds `.in`). Never add unguarded element access.
 - **Reveal system**: elements with `.reveal` are invisible until scrolled
@@ -66,15 +66,16 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
   with user data). Keep it that way.
 - Section numbering in `index.html` is manual (`01`…`06` via `.section__num`)
   and mirrored in the nav — update both when inserting sections.
-- The htop process table and shell photo list **duplicate data that lives in
-  `about.html`** (`.exif` figures: title/location/camera/file). There is no
-  build step to share it; if photos change, update: the figure markup,
-  `PHOTOS` in main.js, and the `byName` deep-link map. (Deliberate trade-off.)
+- The shell's photo list is **derived from the `.exif` figures in the DOM**
+  (ids `photo-01…NN` by document order) — single source of truth. The
+  lightbox deep-link map (`byName`) still hard-codes photo-01..03 → indices;
+  update it if the photo count changes.
 
 ## Key mechanisms
 
-- **Lightbox** (about.html): figures carry `data-title/location/camera/file/frame`;
-  JS collects them into `shots[]`. Deep link: `about.html?photo=photo-02`
+- **Lightbox**: figures carry `data-title/location/camera/file/frame`;
+  JS collects them into `shots[]`. The shell opens it in place via the
+  exposed `openPhotoViewer(i)`. Deep link: `index.html?photo=photo-02`
   (or a raw filename) auto-opens the viewer, then cleans the URL.
 - **Thumbnails**: `object-fit: cover` in a wide band crops heavily; each
   `<img>` has an inline `object-position` tuned so faces are centered
@@ -125,8 +126,9 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
 
 From the reference project (`~/Code/agentic-coding/inkling2mini/Homepagedesign-pi/`):
 
-- Fortune-cookie quotes (dashed-border box with `fortune` command label)
-- `neofetch`-style bio treatment for the about page
+- ~~Fortune-cookie quotes~~ — done differently: the idea-generator section
+  was removed and its ideas live in the shell as `fortune` (alias `random`)
+- `neofetch`-style bio treatment for the author chapter
 - Hover photo previews (pixelated canvas → photo crossfade)
 - Header clock / "now playing" ticker
 - Interactive shell v2: more commands (`history` persistence, `whisky`,
@@ -141,4 +143,4 @@ User preferences observed: likes nerd humor with a wink ("lossy, like
 memories", zombie meetings), dislikes redundant content repeats, wants
 everything meaningful, appreciates when easter eggs are discoverable but
 secret (colophon hint). Text content: lorem ipsum or lightly fictionalized
-persona is fine; the about-page persona is modeled on the photo owner.
+persona is fine; the author chapter's persona is modeled on the photo owner.

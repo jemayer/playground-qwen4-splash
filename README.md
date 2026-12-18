@@ -24,17 +24,18 @@ feel inevitable — built as plain HTML/CSS/JS to prove the point: a nerdy,
 modern site about design, with zero frameworks and zero build step. What
 starts as a landing page grows into a little universe:
 
-- **Two pages** — a landing page (hero terminal, six design principles, an
-  idea gallery, an "htop — where attention goes" process monitor, an idea
-  generator, and a colophon) and an about page adapted from an editorial
-  photography layout (EXIF-captioned photo cards, a career told as a
-  git-log, and a lightbox dressed as a decorated window)
+- **One page, six chapters** — hero, six design principles, an idea gallery,
+  an interactive shell, an "htop — where attention goes" process monitor,
+  an author chapter (adapted from an editorial photography layout:
+  EXIF-captioned photo cards, a career told as a git-log, a Montaigne
+  quote), and a colophon
 - **Three themes** — `dark → crt → light`, cycled with `T`. The CRT theme is
   the star: phosphor green, scanlines, a rolling refresh sweep, a `P`-key
   power-off with reboot flash, and a Konami-code (`↑↑↓↓←→←→ba`) degauss
 - **An interactive shell** — because everything on the site is a command:
-  `ls`, `cd photos`, `open photo-02` (which cross-links into the about
-  page's lightbox), `theme crt`, `neofetch`, tab completion included
+  `ls`, `cd photos`, `open photo-02` (which opens the photo lightbox right
+  where you stand), `fortune`, `theme crt`, `neofetch`, tab completion
+  included
 - **All-monospace typography**, three photos with face-centered thumbnail
   crops, scroll reveals, and a footer FPS meter measuring "pure vibes"
 
@@ -51,7 +52,7 @@ The htop section — the design process monitored as running processes
 
 ![htop — where attention goes](assets/readme/htop.webp)
 
-The photo viewer on the about page — a lightbox with window decorations
+The photo viewer — a lightbox with window decorations
 and an EXIF-style sidebar (dimensions are honestly measured, the checksum
 is vibes):
 
@@ -63,9 +64,9 @@ And the interactive shell — the site as a filesystem you can `cd` into:
 
 ## A note on content
 
-The site's text is a mixture: the about page adapts content from my real
-homepage — [coma.photography](https://coma.photography/about/) — including
-the photographs, which are mine. Everything else is "Lorem Ipsum, let the
+The site's text is a mixture: the author chapter adapts content from my
+real homepage — [coma.photography](https://coma.photography/about/) —
+including the photographs, which are mine. Everything else is "Lorem Ipsum, let the
 AI talk": the design principles, the shell's personality, the htop process
 list — invented on the spot. Any resemblance to actual design wisdom is
 probably coincidental. ;-)  
