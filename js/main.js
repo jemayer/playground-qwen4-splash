@@ -384,7 +384,7 @@ if (shellInput) {
     loc: fig.dataset.location,
     cam: fig.dataset.camera,
   }));
-  const SECTIONS = ["principles", "gallery", "shell", "processes", "htop", "colophon", "about"];
+  const SECTIONS = ["principles", "gallery", "shell", "processes", "htop", "about"];
   const PHOTO_TARGETS = PHOTOS.flatMap((p) => [p.id, p.file]);
 
   function print(text, cls) {
@@ -429,9 +429,9 @@ if (shellInput) {
       print("available commands:", "accent");
       print("  help               this list");
       print("  ls [-la]           list the site's contents");
-      print("  cat <file>         principles · gallery · colophon · about");
+      print("  cat <file>         principles · gallery · about");
       print("  cd/open <where>    principles · gallery · shell · processes");
-      print("                     colophon · about · photos · photo-01..03");
+      print("                     about · photos · photo-01..03");
       print("  ls [photos]        list the site — or the photo set");
       print("  photos             the photo set, with exif");
       print("  theme [name]       cycle, or set: dark · crt · light");
@@ -440,6 +440,9 @@ if (shellInput) {
       print("  whoami · uname · pwd · date · echo · history · clear");
       print("  sudo <cmd>         you know how this goes");
       print("  exit               there is no exit");
+      print("");
+      print("keyboard: [t] themes · [p] power off (crt only)", "dim");
+      print("          ↑↑↓↓←→←→ba degauss (crt only) — try it", "dim");
     },
 
     ls(args) {
@@ -452,7 +455,6 @@ if (shellInput) {
         ["drwxr-xr-x", "processes/", "attention monitor (htop)"],
         ["drwxr-xr-x", "shell/", "you are here"],
         ["-rw-r--r--", "about.md", "the author, in prose"],
-        ["-rw-r--r--", "colophon", "credits, palette, secrets"],
         ["-rw-r--r--", "photos/", "three frames — `open photo-01`"],
       ];
       rows.forEach(([perm, name, desc]) => {
@@ -471,10 +473,6 @@ if (shellInput) {
         print("04  defaults are decisions       [config::opinionated]");
         print("05  edge cases are the product   [states::everything]");
         print("06  latency is a material        [perf::ux]");
-      } else if (f.startsWith("col")) {
-        print("built with   : plain html + css + js (no build step)");
-        print("typeface     : JetBrains Mono — everything, all the way down");
-        print("easter eggs  : [t] themes · [p] crt power · ↑↑↓↓←→←→ba");
       } else if (f.startsWith("abou")) {
         print("Hej, I'm the author. Photographer, musician and whisky lover");
         print("from Hamburg — nordic not by nature, but nordic by choice.");
@@ -489,7 +487,7 @@ if (shellInput) {
       } else if (f.startsWith("gal")) {
         print("gallery: four specimens — see `cd gallery`");
       } else {
-        print("cat: " + (f || "") + ": no such file. try: principles, gallery, colophon, about", "err");
+        print("cat: " + (f || "") + ": no such file. try: principles, gallery, about", "err");
       }
     },
 
@@ -512,7 +510,6 @@ if (shellInput) {
         principles: ["principles", null], gallery: ["gallery", null],
         shell: ["shell", null],
         processes: ["processes", null], htop: ["processes", null],
-        colophon: ["colophon", null],
         about: ["about", null],
       };
       const photoIdx = PHOTOS.findIndex((p) => p.id === t || p.file.toLowerCase() === t);
@@ -594,7 +591,7 @@ if (shellInput) {
       print(lines.join("\n"), "pre");
     },
 
-    whoami() { print("guest — you, reading the colophon. respect."); },
+    whoami() { print("guest — you, reading a one-page site. respect."); },
     uname() { print("design_ideas 1.0.0 html/css/js — no build step, no framework"); },
     pwd() { print("/var/www/design_ideas"); },
     date() { print(new Date().toString()); },
@@ -653,7 +650,7 @@ if (shellInput) {
       if (parts.length === 1) {
         pool = COMMAND_NAMES;
       } else if (cmd === "cat") {
-        pool = ["principles", "gallery", "colophon", "about", ...PHOTO_TARGETS];
+        pool = ["principles", "gallery", "about", ...PHOTO_TARGETS];
       } else if (cmd === "cd" || cmd === "open") {
         pool = [...SECTIONS, "photos", "..", "~", "about", ...PHOTO_TARGETS];
       } else if (cmd === "ls") {

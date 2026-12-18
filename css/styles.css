@@ -274,15 +274,6 @@ kbd {
   border-radius: 5px; padding: .1rem .45rem; background: var(--bg-elev);
 }
 
-/* ── colophon ───────────────────────────────────────── */
-.colophon {
-  background: var(--bg-elev); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 1.6rem;
-  font-family: var(--mono); font-size: .85rem; color: var(--ink-dim);
-  overflow-x: auto;
-}
-.colophon pre { font-family: inherit; }
-
 /* ── footer ─────────────────────────────────────────── */
 .footer {
   border-top: 1px solid var(--line);
@@ -298,6 +289,7 @@ kbd {
   transition: color .2s, text-shadow .2s;
 }
 .footer__gh:hover { color: var(--accent); text-shadow: 0 0 8px var(--glow); }
+.footer__gh-icon { vertical-align: -2px; margin: 0 .15em; }
 
 /* ── reveal on scroll ───────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }

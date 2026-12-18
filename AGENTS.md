@@ -11,7 +11,7 @@ That constraint is a feature, not a limitation — keep it.
 
 ```
 index.html          the whole site: hero, principles, gallery, shell,
-                    htop, author chapter (ex-about, from coma.photography), colophon
+                    htop, author chapter (ex-about, from coma.photography)
 css/styles.css      all styling, organized in commented sections; theme tokens at :root
 js/main.js          ALL behavior; every module is guarded by element-existence checks
 assets/img/         three webp photos (owner: Jens, from coma.photography)
@@ -64,7 +64,7 @@ Preview: `python3 -m http.server 8000` → http://localhost:8000
   put *essential* content outside the reveal system without testing JS-off.
 - **Output safety**: shell/lightbox output uses `textContent` (no innerHTML
   with user data). Keep it that way.
-- Section numbering in `index.html` is manual (`01`…`06` via `.section__num`)
+- Section numbering in `index.html` is manual (`01`…`05` via `.section__num`)
   and mirrored in the nav — update both when inserting sections.
 - The shell's photo list is **derived from the `.exif` figures in the DOM**
   (ids `photo-01…NN` by document order) — single source of truth. The
@@ -142,5 +142,6 @@ From the reference project (`~/Code/agentic-coding/inkling2mini/Homepagedesign-p
 User preferences observed: likes nerd humor with a wink ("lossy, like
 memories", zombie meetings), dislikes redundant content repeats, wants
 everything meaningful, appreciates when easter eggs are discoverable but
-secret (colophon hint). Text content: lorem ipsum or lightly fictionalized
+secret (documented in the hint under the shell and its `help` output —
+the colophon that used to hide the Konami hint is gone). Text content: lorem ipsum or lightly fictionalized
 persona is fine; the author chapter's persona is modeled on the photo owner.
