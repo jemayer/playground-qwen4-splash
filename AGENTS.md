@@ -1,4 +1,4 @@
-# AGENT.md — design_ideas
+# AGENTS.md — design_ideas
 
 Context for AI agents (or humans) continuing this project. Read this before
 touching code; it records decisions, constraints, and hard-won gotchas.
