@@ -69,9 +69,11 @@ And the interactive shell — the site as a filesystem you can `cd` into:
 
 ## A note on content
 
-The site's text is a mixture: the author chapter adapts content from my
-real homepage — [coma.photography](https://coma.photography/about/) —
-including the photographs, which are mine. Everything else is "Lorem Ipsum, let the
+The site's text is a mixture: the author chapter carries the **original
+German text** from my real homepage — [coma.photography](https://coma.photography/about/)
+— deliberately untranslated (every translation is a lossy compression; the
+chapter wears a `LANG=de_DE` marker), including the photographs, which are
+mine. Everything else is "Lorem Ipsum, let the
 AI talk": the design principles, the shell's personality, the htop process
 list — invented on the spot. Any resemblance to actual design wisdom is
 probably coincidental. ;-)  

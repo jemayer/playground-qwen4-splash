@@ -157,3 +157,7 @@ everything meaningful, appreciates when easter eggs are discoverable but
 secret (documented in the `man keyboard(1)` section; a hint under the
 shell confused users, and the old colophon is gone). Text content: lorem ipsum or lightly fictionalized
 persona is fine; the author chapter's persona is modeled on the photo owner.
+**Important**: the author chapter carries the *original German prose* from
+coma.photography/about, deliberately untranslated (marked `LANG=de_DE`).
+Do not "fix" the language or translate it — the untranslated state is a
+deliberate decision by the user.
