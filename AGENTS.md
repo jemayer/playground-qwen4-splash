@@ -61,7 +61,13 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   brown-sepia photo thumbnails (lightbox stays true-color),
   `guest@millerntor` shell prompt (via `promptStr()`), ASCII skull as the
   neofetch logo and printed on `theme stpauli`, official crest image in the
-  nav (CSS-gated). **The official crest (`assets/img/fcstpauli.svg`,
+  nav (CSS-gated), plus a **punk zine layer** (`.paper-grain` overlay div +
+  gated rules: sharp corners, 2px ink borders, hard offset shadows, cut-out
+  rotated headlines, tape strips via `::before`, barrier-tape `border-image`
+  stripes on marquee/footer, halftone dots on photos, red selection, club-
+  colored gallery specimens, red htop header). House rules keep it
+  consistent: rotation only on decorative bits, red only for
+  warnings/stamps/selection, no blur shadows in this theme. **The official crest (`assets/img/fcstpauli.svg`,
   downloaded from fcstpauli.com) is used with the owner's explicit
   permission for this non-commercial playground only** — never extend it to
   commercial use; the ASCII skull remains the generic homage.

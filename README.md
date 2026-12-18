@@ -40,8 +40,11 @@ starts as a landing page grows into a little universe:
   degauss. The `stpauli` theme is the Kiez edition: the official club
   colors (brown `#604734`, red `#e2001a`, white) on a light base, ⚽ glyph,
   the official crest in the nav (owner-permitted, playground only),
-  brown-tinted photos, a `guest@millerntor` shell prompt, and an ASCII
-  skull in `neofetch`
+  brown-tinted photos with halftone print dots, a `guest@millerntor` shell
+  prompt, and an ASCII skull in `neofetch`. The theme also carries a punk
+  zine layer: sharp corners, hard offset shadows, cut-out headlines, tape
+  strips, barrier-tape stripes, halftone paper grain — one consistent rule
+  set, no chaos
 - **An interactive shell** — because everything on the site is a command:
   `ls`, `cd photos`, `open photo-02` (which opens the photo lightbox right
   where you stand), `fortune`, `theme crt`, `neofetch`, tab completion

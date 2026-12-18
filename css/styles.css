@@ -867,6 +867,146 @@ body.lb-open { overflow: hidden; }
 }
 [data-theme="stpauli"] .nav__crest { display: inline-block; }
 
+/* ══ ST. PAULI — PUNK ZINE LAYER ════════════════════
+   house rules: sharp corners, 2px ink borders, hard offset
+   shadows (no blur), rotation only on decorative bits,
+   red reserved for warnings/stamps/selection, halftone dots
+   on paper and photos. Consistent, not chaotic. */
+
+/* paper grain + halftone over everything */
+.paper-grain { display: none; }
+[data-theme="stpauli"] .paper-grain {
+  display: block; position: fixed; inset: 0; z-index: 497;
+  pointer-events: none; mix-blend-mode: multiply; opacity: .5;
+  background-image:
+    radial-gradient(rgba(63, 49, 32, .16) 1px, transparent 1.3px),
+    radial-gradient(rgba(226, 0, 26, .05) 1px, transparent 1.4px);
+  background-size: 5px 5px, 9px 9px;
+  background-position: 0 0, 3px 4px;
+}
+
+/* sharper, higher contrast ink */
+[data-theme="stpauli"] {
+  --ink: #3f3125;
+  --ink-dim: #7a6753;
+  --line: #cfc5b4;
+}
+
+/* cut-out surfaces: hard borders, hard shadows */
+[data-theme="stpauli"] .card,
+[data-theme="stpauli"] .terminal,
+[data-theme="stpauli"] .btn,
+[data-theme="stpauli"] .chip,
+[data-theme="stpauli"] .spec,
+[data-theme="stpauli"] .exif,
+[data-theme="stpauli"] .gitlog,
+[data-theme="stpauli"] kbd,
+[data-theme="stpauli"] .lb-window {
+  border-radius: 0;
+  border-width: 2px;
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 24%, transparent);
+}
+[data-theme="stpauli"] .quote {
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  border-left-width: 8px;
+  border-left-color: var(--accent-2);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+/* headlines as cut-and-paste blocks */
+[data-theme="stpauli"] .section__head h2 {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  padding: .08em .45em;
+  transform: rotate(-1.2deg);
+  box-shadow: 4px 4px 0 var(--accent-2);
+}
+[data-theme="stpauli"] .section__num {
+  display: inline-block;
+  color: var(--accent-2);
+  border: 2px solid var(--accent-2);
+  padding: .05em .5em;
+  transform: rotate(-3deg);
+  font-weight: 700;
+}
+[data-theme="stpauli"] .about__section .section__head h2 { box-shadow: 4px 4px 0 var(--accent); }
+
+/* packing-tape strips holding the paper down */
+[data-theme="stpauli"] .card::before,
+[data-theme="stpauli"] .quote::before,
+[data-theme="stpauli"] .terminal::before {
+  content: ""; position: absolute; z-index: 1;
+  width: 78px; height: 20px;
+  background: color-mix(in srgb, #fff 72%, var(--bg));
+  opacity: .8;
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  border-right: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+}
+[data-theme="stpauli"] .card::before { top: -10px; left: 26px; transform: rotate(-4deg); }
+[data-theme="stpauli"] .quote::before { top: -10px; right: 30px; transform: rotate(3deg); }
+[data-theme="stpauli"] .terminal::before { top: -10px; left: 34px; transform: rotate(-2deg); }
+[data-theme="stpauli"] .card,
+[data-theme="stpauli"] .quote,
+[data-theme="stpauli"] .terminal { position: relative; }
+/* tape strips sit above the edge — terminal must not clip them */
+[data-theme="stpauli"] .terminal { overflow: visible; }
+
+/* sticker chips, slightly askew */
+[data-theme="stpauli"] .chip { color: var(--accent-2); font-weight: 700; }
+[data-theme="stpauli"] .chip:nth-child(odd) { transform: rotate(-1.5deg); }
+[data-theme="stpauli"] .chip:nth-child(even) { transform: rotate(1.5deg); }
+[data-theme="stpauli"] .chip:hover { transform: rotate(0); }
+
+/* stamps press harder */
+[data-theme="stpauli"] .btn--primary:hover,
+[data-theme="stpauli"] .btn--ghost:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--ink) 40%, transparent);
+}
+[data-theme="stpauli"] .card:hover { transform: translateY(-4px) rotate(-.5deg); }
+[data-theme="stpauli"] .spec:hover { transform: translateY(-4px) rotate(.5deg); }
+
+/* barrier-tape stripes on marquee + footer */
+[data-theme="stpauli"] .marquee,
+[data-theme="stpauli"] .footer {
+  border-width: 6px 0 0 0;
+  border-style: solid;
+  border-image: repeating-linear-gradient(-45deg,
+    var(--accent) 0 12px, var(--bg-elev) 12px 24px,
+    var(--accent-2) 24px 36px, var(--bg-elev) 36px 48px) 6;
+}
+
+/* nav gets a zine double rule */
+[data-theme="stpauli"] .nav { border-bottom: 3px double var(--ink); }
+
+/* selection goes red */
+[data-theme="stpauli"] ::selection { background: var(--accent-2); color: #fff; }
+
+/* htop header row in club red */
+[data-theme="stpauli"] .htop-table thead th { background: var(--accent-2); color: #fff; }
+
+/* the gallery specimens speak club colors, not blue */
+[data-theme="stpauli"] .spec__canvas--a { background: repeating-linear-gradient(45deg, #604734, #604734 12px, #4a382a 12px, #4a382a 24px); }
+[data-theme="stpauli"] .spec__canvas--b { background: linear-gradient(135deg, #e2001a, #604734); }
+[data-theme="stpauli"] .spec__canvas--c { background: conic-gradient(from 210deg, #e2001a, #4a382a, #f6f3ed, #4a382a); }
+[data-theme="stpauli"] .spec__canvas--d {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(226, 0, 26, .35) 9px 10px),
+    repeating-linear-gradient(90deg, #4a382a 0 26px, #604734 26px 52px);
+}
+
+/* halftone print dots on the photos */
+[data-theme="stpauli"] .exif__img::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(rgba(46, 36, 27, .35) 1px, transparent 1.3px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
 /* ── responsive ─────────────────────────────────────── */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
