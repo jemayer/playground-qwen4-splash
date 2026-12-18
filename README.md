@@ -72,9 +72,13 @@ probably coincidental. ;-)
 
 ## Run it
 
-No build, no install — pick whichever fits your setup:
+No build, no install — clone the repo, hop in, and pick whichever fits
+your setup:
 
 ```sh
+git clone https://github.com/jemayer/playground-qwen4-splash.git
+cd playground-qwen4-splash
+
 python3 -m http.server 8000   # if Python is around
 npx serve .                   # if Node is around (no install needed)
 ```
