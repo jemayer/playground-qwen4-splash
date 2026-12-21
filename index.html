@@ -222,12 +222,18 @@
           <span class="dot dot--y"></span>
           <span class="dot dot--g"></span>
           <span class="terminal__title" data-title-stpauli="guest@millerntor — sh">guest@design — sh</span>
+          <button class="termbtn" id="shellDetach" type="button" aria-pressed="false"
+            title="detach the shell into a floating window — drag it by the title bar, resize from the bottom-right corner, × docks it back">» detach</button>
         </div>
         <div class="shell__out" id="shellOut" aria-live="polite"></div>
         <form class="shell__row" id="shellForm" autocomplete="off">
           <span class="shell__prompt" id="shellPrompt">guest@design:~$&nbsp;</span>
           <input id="shellInput" type="text" spellcheck="false" autocapitalize="off" aria-label="shell command input">
         </form>
+      </div>
+      <div class="shell-dock" id="shellDock" hidden>
+        <p>· shell detached — it lives in a floating window now ·</p>
+        <p class="shell-dock__hint">× dock (or double-click the window's title bar) to bring it home</p>
       </div>
     </section>
 
@@ -500,12 +506,19 @@ ENVIRONMENT
 
 NOTES
        shortcuts ignore keystrokes inside inputs; the shell keeps its own secrets: type `help`.
+       the shell detaches: » detach floats it into a window you can drag and resize;
+       × dock (or `dock` in the shell) brings it home.
 
 December 2026                        design_ideas(1)</pre>
       </div>
     </section>
 
   </main>
+
+  <!-- ── FLOATING SHELL WINDOW (js-controlled) ──────── -->
+  <div class="win" id="shellWin" hidden>
+    <div class="win__grip" id="winGrip" aria-hidden="true"></div>
+  </div>
 
   <!-- ── CRT POWER-OFF OVERLAY (crt theme only) ── -->
   <div class="shutdown" id="shutdown" hidden>

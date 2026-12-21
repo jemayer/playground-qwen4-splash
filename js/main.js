@@ -494,11 +494,12 @@ if (shellInput) {
       print("  ls [photos]        list the site — or the photo set");
       print("  photos             the photo set, with exif");
       print("  theme [name]       cycle, or set: dark · crt · light · stpauli");
+      print("  detach · dock      float the shell into a window · bring it home");
       print("  fortune            one design idea, freshly hallucinated");
       print("  neofetch           system info, but make it fashion");
       print("  whoami · uname · pwd · date · echo · history · clear");
       print("  sudo <cmd>         you know how this goes");
-      print("  exit               there is no exit");
+      print("  exit               there is no exit — `dock` is close enough");
     },
 
     ls(args) {
@@ -604,6 +605,14 @@ if (shellInput) {
       }
     },
 
+    detach() {
+      if (!detachShell()) print("the shell is already floating — × dock to bring it home", "dim");
+    },
+    dock() {
+      if (!dockShell()) print("the shell is already docked in section 03", "dim");
+    },
+    attach() { cmds.dock(); },
+
     fortune() {
       let i;
       do { i = Math.floor(Math.random() * ideas.length); } while (i === lastIdea);
@@ -666,7 +675,7 @@ if (shellInput) {
       print("guest is not in the sudoers file. this incident will be reported.", "err");
       if (args.length) print("(reported to: /dev/null)", "dim");
     },
-    exit() { print("there is no exit. try `clear`, or scroll up.", "dim"); },
+    exit() { print("there is no exit — but there is `dock`, and it always comes home.", "dim"); },
     logout() {
       if (root.dataset.theme === "crt") {
         print("· de-energizing cathode ·", "dim");
@@ -738,8 +747,147 @@ if (shellInput) {
 
   // click anywhere in the terminal to focus the prompt
   term.addEventListener("click", (e) => {
+    if (e.target.closest(".termbtn")) return; // the bar buttons manage themselves
     if (!window.getSelection().toString()) shellInput.focus();
   });
+
+  // ── floating window: detach the shell, drag it, dock it home ──
+  // no real popups — the terminal node simply moves into a fixed
+  // window container; every listener and reference rides along.
+  const win = document.getElementById("shellWin");
+  const grip = document.getElementById("winGrip");
+  const dockPh = document.getElementById("shellDock");
+  const detachBtn = document.getElementById("shellDetach");
+  const EDGE = 6, MIN_W = 300, MIN_H = 220;
+  let winGeom = null; // remembered across dock cycles: { x, y, w, h }
+  let docked = null;  // { parent, next } — where #shellTerm lives when docked
+  let drag = null;
+
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+
+  function setGeom(g) {
+    win.style.left = g.x + "px";
+    win.style.top = g.y + "px";
+    win.style.width = g.w + "px";
+    win.style.height = g.h + "px";
+  }
+
+  function defaultGeom() {
+    const w = Math.min(560, innerWidth - 2 * EDGE);
+    const h = Math.min(420, innerHeight - 120);
+    return {
+      w, h,
+      x: clamp(innerWidth - w - 24, EDGE, innerWidth - w - EDGE),
+      y: clamp(Math.round((innerHeight - h) / 2), 60, innerHeight - h - EDGE),
+    };
+  }
+
+  function detachShell() {
+    if (!win || !detachBtn || !win.hidden) return false;
+    docked = { parent: term.parentNode, next: term.nextSibling };
+    win.hidden = false;
+    setGeom(winGeom || (winGeom = defaultGeom()));
+    win.appendChild(term);
+    if (dockPh) dockPh.hidden = false;
+    detachBtn.textContent = "× dock";
+    detachBtn.setAttribute("aria-pressed", "true");
+    detachBtn.title = "dock the shell back into section 03 — double-clicking the title bar works too";
+    print("→ shell detached — drag it by the title bar, resize from the bottom-right corner", "dim");
+    print("  × dock (or dbl-click the bar) brings it home", "dim");
+    shellInput.focus();
+    return true;
+  }
+
+  function dockShell() {
+    if (!win || !detachBtn || win.hidden) return false;
+    winGeom = {
+      x: win.offsetLeft, y: win.offsetTop,
+      w: win.offsetWidth, h: win.offsetHeight,
+    };
+    docked.parent.insertBefore(term, docked.next);
+    docked = null;
+    win.hidden = true;
+    if (dockPh) dockPh.hidden = true;
+    detachBtn.textContent = "» detach";
+    detachBtn.setAttribute("aria-pressed", "false");
+    detachBtn.title = "detach the shell into a floating window — drag it by the title bar, resize from the bottom-right corner";
+    print("→ shell docked back into section 03", "dim");
+    return true;
+  }
+
+  function startDrag(e, mode) {
+    drag = {
+      mode, el: e.currentTarget,
+      sx: e.clientX, sy: e.clientY,
+      ox: win.offsetLeft, oy: win.offsetTop,
+      w: win.offsetWidth, h: win.offsetHeight,
+    };
+    win.classList.add(mode === "move" ? "is-dragging" : "is-sizing");
+    try { drag.el.setPointerCapture(e.pointerId); } catch (_) { /* synthetic pointer */ }
+    drag.el.addEventListener("pointermove", onDragMove);
+    drag.el.addEventListener("pointerup", endDrag);
+    drag.el.addEventListener("pointercancel", endDrag);
+    e.preventDefault();
+  }
+
+  function onDragMove(e) {
+    if (!drag) return;
+    const dx = e.clientX - drag.sx;
+    const dy = e.clientY - drag.sy;
+    if (drag.mode === "move") {
+      win.style.left = clamp(drag.ox + dx, EDGE, innerWidth - win.offsetWidth - EDGE) + "px";
+      win.style.top = clamp(drag.oy + dy, EDGE, innerHeight - win.offsetHeight - EDGE) + "px";
+    } else {
+      // grow from the bottom-right corner, but never past the viewport edge
+      const w = clamp(drag.w + dx, MIN_W, innerWidth - drag.ox - EDGE);
+      const h = clamp(drag.h + dy, MIN_H, innerHeight - drag.oy - EDGE);
+      win.style.width = w + "px";
+      win.style.height = h + "px";
+    }
+  }
+
+  function endDrag() {
+    if (!drag) return;
+    drag.el.removeEventListener("pointermove", onDragMove);
+    drag.el.removeEventListener("pointerup", endDrag);
+    drag.el.removeEventListener("pointercancel", endDrag);
+    win.classList.remove("is-dragging", "is-sizing");
+    winGeom = {
+      x: win.offsetLeft, y: win.offsetTop,
+      w: win.offsetWidth, h: win.offsetHeight,
+    };
+    drag = null;
+  }
+
+  if (win && grip && detachBtn) {
+    const bar = term.querySelector(".terminal__bar");
+    bar.addEventListener("pointerdown", (e) => {
+      if (win.hidden || e.target.closest("button")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startDrag(e, "move");
+    });
+    bar.addEventListener("dblclick", (e) => {
+      if (!win.hidden && !e.target.closest("button")) dockShell();
+    });
+    grip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startDrag(e, "size");
+    });
+    detachBtn.addEventListener("click", () => {
+      if (win.hidden) detachShell();
+      else dockShell();
+    });
+    // keep the window on-screen when the viewport changes
+    addEventListener("resize", () => {
+      if (win.hidden) return;
+      const w = Math.min(win.offsetWidth, innerWidth - 2 * EDGE);
+      const h = Math.min(win.offsetHeight, innerHeight - 2 * EDGE);
+      win.style.width = w + "px";
+      win.style.height = h + "px";
+      win.style.left = clamp(win.offsetLeft, EDGE, innerWidth - w - EDGE) + "px";
+      win.style.top = clamp(win.offsetTop, EDGE, innerHeight - h - EDGE) + "px";
+    });
+  }
 
   print("design_ideas sh (1.0.0) — type `help` to begin", "dim");
   print("hint: `open photo-02` jumps straight into the viewer", "dim");

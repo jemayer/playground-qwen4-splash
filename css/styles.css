@@ -573,6 +573,75 @@ body.lb-open { overflow: hidden; }
   caret-color: var(--accent);
 }
 
+/* ══ DETACHABLE SHELL — floating window ══════════════ */
+
+/* the toggle button in the terminal bar: » detach ↔ × dock */
+.termbtn {
+  margin-left: auto; flex-shrink: 0;
+  font-family: var(--mono); font-size: .72rem; line-height: 1;
+  color: var(--ink-dim); background: transparent;
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: .3rem .55rem; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+.termbtn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* placeholder left behind in section 03 while the shell floats */
+.shell-dock {
+  border: 1px dashed var(--line); border-radius: var(--radius);
+  padding: 2.2rem 1.2rem; text-align: center;
+  color: var(--ink-dim); font-family: var(--mono); font-size: .85rem;
+}
+.shell-dock__hint { margin-top: .4rem; font-size: .75rem; opacity: .8; }
+
+/* the floating window — no chrome of its own, the terminal IS the window.
+   z-90: above the sticky nav (10), below the lightbox (100) and the CRT
+   overlays (497+) — scanlines and the viewer cover it, as designed */
+.win {
+  position: fixed; z-index: 90;
+  width: 560px; height: 420px;
+  min-width: 300px; min-height: 220px;
+}
+.win[hidden] { display: none; }
+/* a floating window must never inherit the reveal system's invisible state
+   (gotcha #5) — once detached, the terminal is always fully visible */
+.win .reveal { opacity: 1; transform: none; }
+.win > .terminal {
+  height: 100%; display: flex; flex-direction: column;
+}
+/* the output area stretches to fill whatever size the window has */
+.win .shell__out { flex: 1 1 auto; min-height: 0; max-height: none; }
+
+/* the title bar is the drag handle (the button stays clickable) */
+.win .terminal__bar {
+  cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.win.is-dragging .terminal__bar { cursor: grabbing; }
+.win .terminal__bar .termbtn { cursor: pointer; }
+
+/* resize grip: a corner bracket, bottom-right */
+.win__grip {
+  position: absolute; right: 0; bottom: 0; z-index: 1;
+  width: 22px; height: 22px;
+  cursor: nwse-resize; touch-action: none;
+}
+.win__grip::after {
+  content: ""; position: absolute; right: 5px; bottom: 5px;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--ink-dim);
+  border-bottom: 2px solid var(--ink-dim);
+  opacity: .55; transition: opacity .2s ease, border-color .2s ease;
+}
+.win__grip:hover::after,
+.win.is-sizing .win__grip::after { opacity: 1; border-color: var(--accent); }
+
+/* the Kiez gets hard paint on the window chrome too */
+[data-theme="stpauli"] .termbtn {
+  border-radius: 0; border-width: 2px; border-color: var(--ink);
+}
+[data-theme="stpauli"] .shell-dock { border-radius: 0; border-width: 2px; }
+
 .section__sub code { color: var(--accent); }
 
 /* ── man page ── */

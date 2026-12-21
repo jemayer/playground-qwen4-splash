@@ -120,6 +120,17 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   pools (`cd/open` → sections+photos, `cat` → files+photos, `theme` → names).
   Completion sessions track `{hits, i, shown}` where `shown` is the FULL
   line value (a past bug compared token-vs-whole-value and froze cycling).
+- **Detachable shell window**: the `» detach` button in the terminal bar (or
+  the shell commands `detach` / `dock` / `attach`) moves the `#shellTerm` node
+  into `#shellWin` — a `position: fixed` window at z-90 (under the lightbox's
+  z-100 and the CRT overlays, as designed). Drag by the title bar, resize from
+  the corner grip (min 300×220, clamped to the viewport, re-clamped on viewport
+  resize); `× dock`, a double-click on the bar, or `dock` moves it back into its
+  saved slot, where a dashed `.shell-dock` placeholder marks the gap while it
+  floats. Geometry is remembered across dock cycles. The terminal node keeps
+  every listener and reference through the move — never re-query it. The window
+  forces `.win .reveal { opacity: 1 }` so a floated terminal can never inherit
+  the reveal system's invisible state (gotcha #5 in another costume).
 - **CRT power-off**: `.shutdown` overlay with `is-on` (collapse to line →
   black → message) then `is-booting` (line blooms open → clear). `crtBusy`
   flag prevents re-trigger.
