@@ -630,7 +630,7 @@ if (shellInput) {
       // kernel ring buffer style, but every hardware/server fact is real;
       // the diary lines are this session's build history. keep it true.
       const lines = [
-        "[    0.000000] m1-max: 10 cores (8P+2E) · 64gb ram — detected",
+        "[    0.000000] m1-max: 32-core GPU · 10-core CPU · 64gb unified — detected",
         "[    0.000412] splash 1.8.2-m1: serving mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
         "[    0.004112] quant: 4-bit affine, group 64 — 35B params, 3B active per token",
         "[    0.008099] kv-cache: nvfp4 · 262,144 ctx · persistent · idle-release 1800s",

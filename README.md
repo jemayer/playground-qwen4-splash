@@ -12,7 +12,7 @@ This repo is just a quick test/playground. I'm currently evaluating:
 - **Speculative decoding**: the default draft model of [Splash](https://github.com/incoai/splash)
   (run via a fork for Apple Silicon M1: [paperniuk/splash](https://github.com/paperniuk/splash))
 - **Harness**: [pi](https://pi.dev)
-- **Hardware**: MacBook Pro M1 Max, 64 GB RAM
+- **Hardware**: MacBook Pro M1 Max — 32-core GPU, 64 GB unified memory
 
 No clickbait intended — it's one developer watching what a small active-parameter
 model can build when given a text editor, a shell, and an afternoon. The site
