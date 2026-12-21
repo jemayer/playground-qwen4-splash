@@ -50,9 +50,10 @@ starts as a landing page grows into a little universe:
   set, no chaos
 - **An interactive shell** — because everything on the site is a command:
   `ls`, `cd photos`, `open photo-02` (which opens the photo lightbox right
-  where you stand), `fortune`, `theme crt`, `neofetch`, tab completion
-  included — and detachable: `» detach` (or the `detach` command) floats it
-  into a draggable, resizable window; `× dock` (or `dock`) brings it home
+  where you stand), `fortune`, `theme crt`, `neofetch`, `make` (which
+  refuses), tab completion included — and detachable: `» detach` (or the
+  `detach` command) floats it into a draggable, resizable window; `× dock`
+  (or `dock`) brings it home
 - **All-monospace typography**, three photos with face-centered thumbnail
   crops, scroll reveals, and a footer FPS meter measuring "pure vibes"
 

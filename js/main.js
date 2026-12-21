@@ -495,6 +495,8 @@ if (shellInput) {
       print("  photos             the photo set, with exif");
       print("  theme [name]       cycle, or set: dark · crt · light · stpauli");
       print("  detach · dock      float the shell into a window · bring it home");
+      print("  make               the build that isn't — and says so");
+      print("  dmesg [ | tail ]   the kernel's diary of this very session");
       print("  fortune            one design idea, freshly hallucinated");
       print("  neofetch           system info, but make it fashion");
       print("  whoami · uname · pwd · date · echo · history · clear");
@@ -612,6 +614,37 @@ if (shellInput) {
       if (!dockShell()) print("the shell is already docked in section 03", "dim");
     },
     attach() { cmds.dock(); },
+
+    make() {
+      // the entire toolchain is a browser; it has always been a browser
+      print("cc  -std=c23 -O3   index.html");
+      print("cc  -std=c23 -O3   css/styles.css");
+      print("cc  -std=c23 -O3   js/main.js");
+      print("ld  -s -o design_ideas index.html styles.css main.js");
+      print("strip design_ideas   # nothing to strip — no framework was ever linked");
+      print("make: *** No build step required. Stop.", "err");
+    },
+
+    dmesg(args) {
+      // the kernel's diary of this very session, timestamped like a real ring buffer
+      const lines = [
+        "[    0.000000] m1-max: one page, zero dependencies, booted",
+        "[    0.004112] kv-cache: nvfp4 quantized — lossy, like memories",
+        "[    0.042069] usb 1-0: zombie meeting disconnected",
+        "[    1.204556] thermal: nominal → fair → nominal (the M1 exhaled)",
+        "[    3.141592] themes: dark crt light stpauli — one degauss armed",
+        "[    7.000000] shell: guest attached; secrets held (type `help`)",
+        "[   12.320000] commit: feat(shell): detachable floating window — drag, resize, dock",
+        "[   12.321000] pages: re-deployed from main (legacy deploy, as always)",
+      ];
+      const pipe = args.indexOf("|");
+      const pager = pipe >= 0 ? args[pipe + 1] : null;
+      let view = lines;
+      if (pager === "tail") view = lines.slice(-4);
+      else if (pager === "head") view = lines.slice(0, 4);
+      else if (pager) { print("dmesg: no pager named " + pager + " — try tail or head", "err"); return; }
+      view.forEach((l) => print(l));
+    },
 
     fortune() {
       let i;
