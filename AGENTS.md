@@ -41,8 +41,9 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   go through the two tokens — never hard-code a family in a component.
   New fonts need an import in the HTML page (note the Google Fonts
   subsetting gotcha below).
-- **Four themes**, cycled with `T` or the nav button: `dark → crt → light →
-  stpauli`. Themes are pure CSS custom-property overrides on `[data-theme="…"]`.
+- **Five themes**, cycled with `T` or the nav button: `dark → crt → light →
+  stpauli → broadsheet`. Themes are pure CSS custom-property overrides on
+  `[data-theme="…"]`.
   New components must use the tokens (`--bg`, `--bg-elev`, `--ink`,
   `--ink-dim`, `--accent`, `--accent-2`, `--line`, `--glow`) so they
   re-skin automatically in all three themes. No hard-coded colors except
@@ -56,6 +57,15 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   hints near the shell confused users once; keep shortcut docs in the man
   page. All shortcuts ignore keystrokes inside inputs — keep that guard
   when adding global handlers.
+- **broadsheet extras**: the fifth theme and the “editorial” one — warm
+  newsprint palette, press-red accent, `--sans` overridden to Fraunces (a
+  variable serif imported in the HTML page) so prose, headings and cards go
+  proportional while `--mono` keeps nav, terminals, tags, EXIF, gitlog,
+  shell and footer CLI-solid; `--radius` drops to 3px. Gated rules: double
+  rule under section heads, drop cap on `.about__lead`, serif-italic pull
+  quotes between hairlines, grayscale photo plates (lightbox stays
+  true-color), inverse-ink buttons, ink selection, pilcrow `¶` as the nav
+  glyph. Keep the mono skeleton untouched when adding components.
 - **stpauli theme extras**: white-based tokens with the official club colors
   (brown `#604734`, red `#e2001a` — pulled from fcstpauli.com's CSS),
   brown-sepia photo thumbnails (lightbox stays true-color),
@@ -188,8 +198,9 @@ From the reference project (`~/Code/agentic-coding/inkling2mini/Homepagedesign-p
   `date --hamburg`), maybe command aliases
 - Degauss in all themes (currently CRT-gated by design — ask first)
 - ~~A fourth theme?~~ — done: `stpauli` (brown-white Kiez, ⚽, skull homage).
-  A fifth would follow the same recipe — ask the user about the concept
-  first; taste matters here.
+- ~~A fifth theme?~~ — done: `broadsheet` (newsprint editorial, Fraunces
+  serif vs the mono skeleton, pilcrow ¶). A sixth would follow the same
+  recipe — ask the user about the concept first; taste matters here.
 
 User preferences observed: likes nerd humor with a wink ("lossy, like
 memories", zombie meetings), dislikes redundant content repeats, wants

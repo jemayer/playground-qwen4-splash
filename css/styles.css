@@ -27,6 +27,22 @@
   --glow: rgba(10, 156, 106, .10);
 }
 
+[data-theme="broadsheet"] {
+  --bg: #f4f1e8;          /* warm newsprint */
+  --bg-elev: #fbf9f2;     /* lighter paper for surfaces */
+  --ink: #1c1710;         /* press ink */
+  --ink-dim: #6f6558;
+  --line: #d9d2c0;        /* hairline rule */
+  --accent: #a51e22;      /* press red — kickers, marks, hover */
+  --accent-2: #23425f;    /* ink blue, secondary */
+  --glow: rgba(165, 30, 34, .10);
+  --radius: 3px;          /* near-square corners: this is a newspaper */
+  /* editorial mode: prose goes proportional serif; --mono stays untouched,
+     so nav, terminals, tags, EXIF, gitlog, shell and footer keep the CLI
+     skeleton — the contrast is the design */
+  --sans: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -1103,6 +1119,63 @@ body.lb-open { overflow: hidden; }
   box-shadow: 4px 4px 0 color-mix(in srgb, var(--ink) 30%, transparent);
   transform: rotate(9deg);
 }
+
+/* ══ BROADSHEET — newsprint editorial ════════════════ */
+
+/* front page: masthead hero */
+[data-theme="broadsheet"] .hero__title { font-weight: 900; letter-spacing: -.025em; }
+[data-theme="broadsheet"] .hero__kicker { letter-spacing: .22em; text-transform: uppercase; }
+[data-theme="broadsheet"] .hero__accent {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--accent);
+}
+
+/* section heads: thick–thin double rule, red kicker, heavy serif head */
+[data-theme="broadsheet"] .section__head { border-bottom: 3px double var(--ink); padding-bottom: .7rem; }
+[data-theme="broadsheet"] .section__num { color: var(--accent); letter-spacing: .2em; }
+[data-theme="broadsheet"] .section__head h2 { font-weight: 900; letter-spacing: -.02em; }
+
+/* drop cap into the author chapter */
+[data-theme="broadsheet"] .about__lead::first-letter {
+  float: left; font-size: 3.3em; line-height: .82;
+  padding: .05em .12em 0 0; font-weight: 900;
+}
+
+/* pull quotes: serif italic between hairlines */
+[data-theme="broadsheet"] .quote {
+  background: transparent; border: 0;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+  border-radius: 0; box-shadow: none;
+}
+[data-theme="broadsheet"] .quote__text { font-family: var(--sans); font-style: italic; font-weight: 600; }
+
+/* photo plates: newsprint grayscale (the lightbox stays true-color) */
+[data-theme="broadsheet"] .exif__img img { filter: grayscale(1) contrast(1.12); }
+
+/* chrome: ink rules, flat shadows */
+[data-theme="broadsheet"] .terminal__bar { border-bottom: 1px solid var(--ink); }
+[data-theme="broadsheet"] .terminal { box-shadow: 0 1px 0 var(--line), 0 18px 44px rgba(28, 23, 16, .12); }
+[data-theme="broadsheet"] .card { box-shadow: none; }
+[data-theme="broadsheet"] .card:hover { box-shadow: 0 12px 32px rgba(28, 23, 16, .10); }
+
+/* buttons: inverse ink, press red on hover */
+[data-theme="broadsheet"] .btn--primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+[data-theme="broadsheet"] .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* printer's double rules on marquee + footer */
+[data-theme="broadsheet"] .marquee,
+[data-theme="broadsheet"] .footer {
+  border-top: 3px double var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+/* htop header in press ink */
+[data-theme="broadsheet"] .htop-table thead th { background: var(--ink); color: var(--bg); }
+
+/* selection: ink inverse */
+[data-theme="broadsheet"] ::selection { background: var(--ink); color: var(--bg); }
 
 /* ── responsive ─────────────────────────────────────── */
 @media (max-width: 860px) {

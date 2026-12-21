@@ -118,8 +118,8 @@ function crtPower() {
 
 // ── theme toggle: dark → crt → light ───────────────────
 const root = document.documentElement;
-const THEME_ORDER = ["dark", "crt", "light", "stpauli"];
-const THEME_GLYPH = { dark: "◐", crt: "▤", light: "☀", stpauli: "⚽" };
+const THEME_ORDER = ["dark", "crt", "light", "stpauli", "broadsheet"];
+const THEME_GLYPH = { dark: "◐", crt: "▤", light: "☀", stpauli: "⚽", broadsheet: "¶" };
 const themeBtn = document.getElementById("themeToggle");
 // hook assigned by the shell block; applyTheme uses it to refresh the prompt
 let refreshShellPrompt = null;
@@ -493,7 +493,7 @@ if (shellInput) {
       print("                     about · photos · photo-01..03");
       print("  ls [photos]        list the site — or the photo set");
       print("  photos             the photo set, with exif");
-      print("  theme [name]       cycle, or set: dark · crt · light · stpauli");
+      print("  theme [name]       cycle, or set: dark · crt · light · stpauli · broadsheet");
       print("  detach · dock      float the shell into a window · bring it home");
       print("  make               the build that isn't — and says so");
       print("  dmesg [ | tail ]   the kernel's diary of this very session");
@@ -595,7 +595,7 @@ if (shellInput) {
 
     theme(args) {
       const t = (args[0] || "").toLowerCase();
-      if (["dark", "crt", "light", "stpauli"].includes(t)) {
+      if (["dark", "crt", "light", "stpauli", "broadsheet"].includes(t)) {
         applyTheme(t);
       } else {
         toggleTheme();
@@ -767,7 +767,7 @@ if (shellInput) {
       } else if (cmd === "ls") {
         pool = ["photos"];
       } else if (cmd === "theme") {
-        pool = ["dark", "crt", "light", "stpauli"];
+        pool = ["dark", "crt", "light", "stpauli", "broadsheet"];
       } else {
         pool = [];
       }
