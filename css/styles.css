@@ -1154,6 +1154,10 @@ body.lb-open { overflow: hidden; }
 /* photo plates: newsprint grayscale (the lightbox stays true-color) */
 [data-theme="broadsheet"] .exif__img img { filter: grayscale(1) contrast(1.12); }
 
+/* 35mm frame: 36×24 mm = 3:2 — the press prints photos at film ratio,
+   not the wide band the other themes crop to */
+[data-theme="broadsheet"] .exif__img img { height: auto; aspect-ratio: 3 / 2; }
+
 /* chrome: ink rules, flat shadows */
 [data-theme="broadsheet"] .terminal__bar { border-bottom: 1px solid var(--ink); }
 [data-theme="broadsheet"] .terminal { box-shadow: 0 1px 0 var(--line), 0 18px 44px rgba(28, 23, 16, .12); }
