@@ -616,24 +616,29 @@ if (shellInput) {
     attach() { cmds.dock(); },
 
     make() {
-      // the entire toolchain is a browser; it has always been a browser
-      print("cc  -std=c23 -O3   index.html");
-      print("cc  -std=c23 -O3   css/styles.css");
-      print("cc  -std=c23 -O3   js/main.js");
-      print("ld  -s -o design_ideas index.html styles.css main.js");
-      print("strip design_ideas   # nothing to strip — no framework was ever linked");
+      // the only build that ever happens is the model bring-up; the site has none.
+      // every line here is true of this session — the serious easter egg.
+      print("splash serve  Qwen4-35B-A3B-oQ4e-mtp · qwen4_moe · 4-bit affine, group 64");
+      print("splash spec   draft/ proposes → target/ verifies · strict-thinking auto");
+      print("splash kv     nvfp4 · 262,144 ctx · persistent cache · idle-release 1800s");
+      print("pi harness    1.10.0 · read/edit/bash/write · effort low · thinking 4096");
+      print("measured      78.7 tok/s decode · ttft 0.95 s · 3.5 tok/cycle · cache 99.2%");
       print("make: *** No build step required. Stop.", "err");
     },
 
     dmesg(args) {
-      // the kernel's diary of this very session, timestamped like a real ring buffer
+      // kernel ring buffer style, but every hardware/server fact is real;
+      // the diary lines are this session's build history. keep it true.
       const lines = [
-        "[    0.000000] m1-max: one page, zero dependencies, booted",
-        "[    0.004112] kv-cache: nvfp4 quantized — lossy, like memories",
-        "[    0.042069] usb 1-0: zombie meeting disconnected",
+        "[    0.000000] m1-max: 10 cores (8P+2E) · 64gb ram — detected",
+        "[    0.000412] splash 1.8.2-m1: serving mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+        "[    0.004112] quant: 4-bit affine, group 64 — 35B params, 3B active per token",
+        "[    0.008099] kv-cache: nvfp4 · 262,144 ctx · persistent · idle-release 1800s",
+        "[    0.011037] spec-dec: draft model loaded — it proposes, the target verifies",
+        "[    0.018337] usb 1-0: zombie meeting disconnected",
         "[    1.204556] thermal: nominal → fair → nominal (the M1 exhaled)",
-        "[    3.141592] themes: dark crt light stpauli — one degauss armed",
-        "[    7.000000] shell: guest attached; secrets held (type `help`)",
+        "[    3.141592] harness: pi 1.10.0 · read/edit/bash/write · frameworks: 0",
+        "[    7.000000] measured: 78.7 tok/s · ttft 0.95 s · 3.5 tok/cycle · cache 99.2%",
         "[   12.320000] commit: feat(shell): detachable floating window — drag, resize, dock",
         "[   12.321000] pages: re-deployed from main (legacy deploy, as always)",
       ];

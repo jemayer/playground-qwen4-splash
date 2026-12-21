@@ -131,6 +131,13 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   every listener and reference through the move — never re-query it. The window
   forces `.win .reveal { opacity: 1 }` so a floated terminal can never inherit
   the reveal system's invisible state (gotcha #5 in another costume).
+- **`make` / `dmesg` are the serious easter egg**: their lines carry real
+  stack facts — splash 1.8.2 flags (nvfp4 kv, 262,144 ctx, persistent cache,
+  idle-release 1800s, strict-thinking auto), 4-bit affine quantization
+  (group 64, 35B total / 3B active), draft/target speculative decoding, the
+  pi 1.10.0 harness, and measured session metrics (78.7 tok/s, ttft 0.95 s,
+  3.5 tok/cycle, 99.2% cache reuse). They must stay TRUE — when the setup
+  changes, update them together with the boot log, README and og.png.
 - **CRT power-off**: `.shutdown` overlay with `is-on` (collapse to line →
   black → message) then `is-booting` (line blooms open → clear). `crtBusy`
   flag prevents re-trigger.
