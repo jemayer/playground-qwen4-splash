@@ -121,13 +121,11 @@ Local preview: `python3 -m http.server 8000` → http://localhost:8000
   JS collects them into `shots[]`. The shell opens it in place via the
   exposed `openPhotoViewer(i)`. Deep link: `index.html?photo=photo-02`
   (or a raw filename) auto-opens the viewer, then cleans the URL.
-- **Thumbnails**: `object-fit: cover` in a wide band crops heavily; each
-  `<img>` has an inline `object-position` tuned so faces are centered
-  (about-01: `50% 20%`, analogue-00065: `50% 35%`, about-03: `50% 20%`).
-  If images are swapped, re-tune these by *looking at the photos*. The
-  broadsheet theme gates `.exif__img img` to `aspect-ratio: 3/2` — the
-  36×24 mm 35mm frame; if you change that ratio, re-tune the object-positions
-  for the new crop.
+- **Thumbnails**: `object-fit: cover` at the 35mm frame ratio
+  (`aspect-ratio: 3/2`, 36×24 mm) in every theme; each `<img>` has an
+  inline `object-position` tuned so faces are centered (about-01: `50% 20%`,
+  analogue-00065: `50% 35%`, about-03: `50% 20%`). If images are swapped,
+  re-tune these by *looking at the photos*; same duty if the ratio changes.
 - **Shell** (index): `cwd` state makes `cd photos` real (prompt changes);
   tab completion is token-aware — it completes the LAST word, with per-command
   pools (`cd/open` → sections+photos, `cat` → files+photos, `theme` → names).

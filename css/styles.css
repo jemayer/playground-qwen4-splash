@@ -386,8 +386,9 @@ kbd {
   display: block; width: 100%; padding: 0; border: 0;
   background: none; cursor: zoom-in; position: relative; overflow: hidden;
 }
+/* 35mm frame — 36×24 mm = 3:2, the house ratio for every theme */
 .exif__img img {
-  display: block; width: 100%; height: 320px; object-fit: cover;
+  display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover;
   transition: transform .5s ease, filter .5s ease;
   filter: saturate(.92);
 }
@@ -1153,10 +1154,6 @@ body.lb-open { overflow: hidden; }
 
 /* photo plates: newsprint grayscale (the lightbox stays true-color) */
 [data-theme="broadsheet"] .exif__img img { filter: grayscale(1) contrast(1.12); }
-
-/* 35mm frame: 36×24 mm = 3:2 — the press prints photos at film ratio,
-   not the wide band the other themes crop to */
-[data-theme="broadsheet"] .exif__img img { height: auto; aspect-ratio: 3 / 2; }
 
 /* chrome: ink rules, flat shadows */
 [data-theme="broadsheet"] .terminal__bar { border-bottom: 1px solid var(--ink); }
